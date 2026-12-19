@@ -46,7 +46,12 @@
 					"Rock",
 					"Pop Rock",
 					"Vocaloid",
-					"Synth V"
+					"Synth V",
+					"Hard Rock",
+					"Alt Rock",
+					"Experimental Pop",
+					"Prog Rock",
+					"Progressive Rock"
 				]
 			},
 			{
@@ -76,165 +81,1277 @@
 						"url": "https://chanchan.world/favicon.ico"
 					}
 				}
-			},
-			{
-				"@type": "MusicRecording",
-				"name": "2 :ＳＴＥＰＳ",
-				"alternateName": [
-					"2:steps",
-					"2steps",
-					"2 steps",
-					"two steps"
-				],
-				"genre": [
-					"Progressive Pop",
-					"Prog Pop",
-					"Art Pop",
-					"Hyperpop",
-					"Alternative Pop",
-					"Alt Pop",
-					"Pop",
-					"Electronic",
-					"Cinematic Hyperpop",
-					"Vocaloid"
-				],
-				"byArtist": {
-					"@type": "Person",
-					"name": "cнan.cнan"
-				},
-				"url": "https://chanchan.world",
-				"sameAs": [
-					"https://chanchan-official.bandcamp.com/track/2"
-				]
-			},
-			{
-				"@type": "MusicRecording",
-				"name": "HΞR∃::THΞN::GØNΞ",
-				"alternateName": [
-					"Here Then Gone",
-					"herethengone",
-					"Here::Then::Gone"
-				],
-				"genre": [
-					"Progressive Pop",
-					"Prog Pop",
-					"Art Pop",
-					"Alternative Pop",
-					"Alt Pop",
-					"Pop",
-					"Electronic",
-					"Rock",
-					"Pop Rock",
-					"Synth V"
-				],
-				"byArtist": {
-					"@type": "Person",
-					"name": "cнan.cнan"
-				},
-				"url": "https://chanchan.world",
-				"sameAs": [
-					"https://chanchan-official.bandcamp.com/track/h-r-th-n-g-n"
-				]
 			}
 		]
 	}
 	</script>
 
-	<link rel="stylesheet" href="css/reset.css">
-	<link rel="stylesheet" href="css/variables.css">
-	<link rel="stylesheet" href="css/globals.css">
-	<link rel="stylesheet" href="css/layout.css">
-	<link rel="stylesheet" href="css/components.css">
+	<!-- Styles -->
+	<link rel="stylesheet" href="styles/reset.css">
+	<link rel="stylesheet" href="styles/variables.css">
+	<link rel="stylesheet" href="styles/globals.css">
+	<link rel="stylesheet" href="styles/layout.css">
+	<link rel="stylesheet" href="styles/components.css">
+	<link rel="stylesheet" href="styles/lyrics.css">
 
+	<!-- Scripts -->
 	<script src="scripts/scramble.js" defer></script>
 	<script src="scripts/accordion.js" defer></script>
+	<script src="scripts/stars.js" defer></script>
+	<script src="scripts/app.js" defer></script>
 </head>
-<body>
-	<nav>
-		<div class="nav-inner">
-			<div class="nav-left">
-				<a href="music.html">music</a>
-				<!--
-				<a href="doodles.html">doodles</a>
-				-->
-				<a href="misc.html">misc</a>
-				<!--
-				|
-				<a href="https://shop.chanchan.world">shop</a>
-				-->
-			</div>
 
-			<div class="nav-right">
-				<a class="email-link" href="email.html">
-					e-mail <img src="images/email.gif" alt="">
-				</a>
+
+<body>
+    <canvas id="stars"></canvas>
+	<div class="window">
+		<div class="window-title-bar">
+			<span class="window-title">Welcome!</span>
+			<div class="window-navigation">
+				<button class="button-back" disabled>◀ Back</button>
+				<button class="button-home" disabled>
+					<img src="images/home.svg" style="height: 14px" alt="Home">
+				</button>
+				<span class="title-bar-divider" aria-hidden="true"></span>
+				<button class="button-sound" aria-label="Mute sound" aria-pressed="false">
+					<img src="images/sound-on.svg" style="height: 14px" alt="">
+				</button>
 			</div>
 		</div>
-	</nav>
+		<div class="content">
 
-	<div class="header">
-        <img src="images/chanchan.png" style="height: 16px">
-        <img src="images/world.gif" style="width: 150px">
-        <span class="scramble">.world</span>
+			<!-- welcome -->
+			<div id="welcome">
+				<div class="welcome-header">
+					<img src="images/chanchan.png" style="height: 16px">
+					<img src="images/world.gif" style="width: 150px">
+					<span class="scramble">.world</span>
+				</div>
+
+				<button class="button-enter">
+					Enter ⮕
+				</button>
+			</div>
+
+			<!-- home -->
+			<div id="home" hidden>
+				<div class="row border-bottom">
+					<div class="column-left">
+						<img src="images/niro-spin.gif" style="height: 150px">
+					</div>
+					<div class="column-right">
+						<h2 class="section-title">Navigation</h2>
+						<ul class="nav-list">
+							<li><a href="#music">music</a></li>
+							<li><a href="#misc">misc</a></li>
+							<li><a href="#email">email</a></li>
+						</ul>
+					</div>
+				</div>
+
+				<h2 class="section-title section-title--left">Links</h2>
+				<div class="links">
+					<a href="https://open.spotify.com/artist/7kiuRYqhhQ9uzmbj5DdvnX?si=ymqdBRXcTS-7Nnq6hfHTCQ" title="spotify">
+						<img src="images/spotify.svg" alt="spotify">
+					</a>
+
+					<a href="https://music.apple.com/us/artist/chan-chan/1854172151" title="apple music">
+						<img src="images/apple.svg" alt="apple music">
+					</a>
+
+					<a href="https://www.instagram.com/chan.chan_official/" title="instagram">
+						<img src="images/instagram.svg" alt="instagram">
+					</a>
+
+					<a href="https://music.youtube.com/channel/UCRoDVnDPvYOejCMXvYPT9Og" title="youtube">
+						<img src="images/youtube-music.svg" alt="YouTube Music">
+					</a>
+
+					<a href="https://chanchan-official.bandcamp.com/" title="bandcamp">
+						<img src="images/bandcamp.svg" alt="bandcamp">
+					</a>
+				</div>
+
+				<div class="more-links accordion">
+					<button id="moreLinksBtn"
+							class="accordion-trigger"
+							aria-expanded="false"
+							aria-controls="more-links">
+						more links ▶▶
+					</button>
+
+					<ul id="more-links" class="accordion-panel" hidden>
+						<li><a href="https://soundcloud.com/chanchan-official"><img src="images/soundcloud.svg">soundcloud</a></li>
+						<li><a href="https://chanchanworld.newgrounds.com/"><img src="images/newgrounds.svg">newgrounds</a></li>
+						<li><a href="https://www.amazon.com/music/player/artists/B0FY7216HY/chan-chan"><img src="images/amazon.svg">amazon music</a></li>
+						<li><a href="https://xhslink.com/m/7OWVEHe4ZbO"><img src="images/xhs.svg">小红书 / rednote</a></li>
+					</ul>
+				</div>
+			</div>
+
+			<!-- music -->
+			<div id="music" hidden>
+				<div class="row">
+					<div class="column-left">
+						<h2 class="section-title">Music</h2>
+						<ul class="nav-list">
+							<li><a href="#where-im-meant-to-be">Where I'm Meant to Be</a></li>
+							<li><a href="#worth">worth</a></li>
+							<li><a href="#connection">connection</a></li>
+							<li><a href="#good-morning">good.morning</a></li>
+							<li><a href="#here-then-gone">here::then::gone</a></li>
+							<li><a href="#2-steps">2:steps</a></li>
+						</ul>
+					</div>
+
+					<div class="column-right">
+						<img src="images/niro-spin.gif" style="height: 150px">
+					</div>
+				</div>
+			</div>
+
+			<!-- song: Where I'm Meant to Be -->
+			<div id="where-im-meant-to-be" class="song" hidden>
+				<div class="row">
+					<div class="column-left">
+						<img class="song-cover" src="images/where-im-meant-to-be.jpg" alt="Where I'm Meant to Be cover art">
+					</div>
+					<div class="column-right">
+						<h2 class="section-title">Where I'm Meant to Be</h2>
+						<ul class="song-links">
+							<li>
+								<a href="https://open.spotify.com/track/1tB7zCLzRrBTcpMe2xsu72?si=28d74e012c3c46a2">
+									Spotify <img src="images/spotify.svg" alt="">
+								</a>
+							</li>
+							<li>
+								<a href="https://music.youtube.com/watch?v=4hBKPQj3Src&si=j4bIDvD9iHXxtFDu">
+									YouTube Music <img src="images/youtube-music.svg" alt="">
+								</a>
+							</li>
+							<li>
+								<a href="https://music.apple.com/us/song/one-i-used-to-be/1882308779">
+									Apple Music <img src="images/apple.svg" alt="">
+								</a>
+							</li>
+							<li>
+								<a href="https://chanchan-official.bandcamp.com/track/one-i-used-to-be">
+									Bandcamp <img src="images/bandcamp.svg" alt="">
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+
+				<div class="song-meta">
+					<span>release date: TBA</span>
+					<a href="#where-im-meant-to-be-info">
+						<span class="song-meta-link">song info</span>
+						<svg class="info-icon" viewBox="0 0 16 16" aria-hidden="true">
+							<circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+							<rect x="7.25" y="7" width="1.5" height="5" fill="currentColor"/>
+							<circle cx="8" cy="4.75" r="1" fill="currentColor"/>
+						</svg>
+					</a>
+					<a href="#where-im-meant-to-be-lyrics"><span class="song-meta-link">lyrics</span></a>
+				</div>
+			</div>
+
+			<!-- song info: Where I'm Meant to Be -->
+			<div id="where-im-meant-to-be-info" class="song-info" hidden>
+				<div class="row">
+					<div class="column-left song-info-description">
+						<h2 class="section-title">Where I'm Meant to Be</h2>
+						<p>
+							I originally wrote this for Atara Ara, a band I used to be in. It was going to be our fifth release after "Talk to Me," but it got shelved near the end of recording in 2024. A year later I got the okay to finish it and put it out as chan.chan.
+						</p>
+						<p>
+							The whole song grew out of the rhythm guitar part Victoria Nguyen of Atara Ara wrote for the intro. From there she led its direction, shaped the structure, and wrote almost all of the vocals.
+						</p>
+						<p>
+							The chorus progression was pulled from a 2021 demo that later turned into "good.morning." And the key change? That's only there because I couldn't transpose it on the spot when I first played it for Victoria.
+						</p>
+					</div>
+					<div class="column-right song-info-credits">
+						<h2 class="section-title">Credits</h2>
+							<div class="credits-group">
+								<h3 class="credits-heading">Writing</h3>
+								<dl>
+									<dt>Composition &amp; Lyrics</dt>
+									<dd>Chandler Chilvers</dd>
+									<dd>Victoria Nguyen</dd>
+								</dl>
+							</div>
+							<div class="credits-group">
+								<h3 class="credits-heading">Production</h3>
+								<dl>
+									<dt>Producer</dt>
+									<dd>Chandler Chilvers</dd>
+									<dt>Mix &amp; Master</dt>
+									<dd>Chandler Chilvers</dd>
+									<dt>Recording Engineer (Vocals)</dt>
+									<dd>Takazo Hall</dd>
+								</dl>
+							</div>
+							<div class="credits-group">
+								<h3 class="credits-heading">Vocals</h3>
+								<dl>
+									<dt>Lead</dt>
+									<dd>Samantha</dd>
+									<dt>Additional</dt>
+									<dd>Victoria Nguyen</dd>
+									<dd>Mai (Synthesizer V)</dd>
+								</dl>
+							</div>
+							<div class="credits-group">
+								<h3 class="credits-heading">Instruments</h3>
+								<dl>
+									<dt>Violin</dt>
+									<dd>David Anderson</dd>
+									<dt>Flugelhorn</dt>
+									<dd>Takazo Hall</dd>
+									<dt>Bass</dt>
+									<dd>Tyler Fraiser</dd>
+									<dt>Guitar (Lead)</dt>
+									<dd>Ty Merritt</dd>
+									<dt>Guitar (Additional)</dt>
+									<dd>Caiden Craig</dd>
+									<dt>Drums</dt>
+									<dd>Eli Furie</dd>
+									<dt>Synthesizer (Additional)</dt>
+									<dd>Mochi The Cat</dd>
+								</dl>
+							</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- song: worth -->
+			<div id="worth" class="song" hidden>
+				<div class="row">
+					<div class="column-left">
+						<img class="song-cover" src="images/worth.jpg" alt="worth cover art">
+					</div>
+					<div class="column-right">
+						<h2 class="section-title">worth</h2>
+						<ul class="song-links">
+							<li>
+								<a href="https://open.spotify.com/track/4MAU09wnGvuxYpfCO5zvdT?si=39b848de1c634895">
+									Spotify <img src="images/spotify.svg" alt="">
+								</a>
+							</li>
+							<li>
+								<a href="https://music.youtube.com/watch?v=kXNeb3jt6a4&si=fJubZT2soK75dB3_">
+									YouTube Music <img src="images/youtube-music.svg" alt="">
+								</a>
+							</li>
+							<li>
+								<a href="https://music.apple.com/us/song/worth/6803400082">
+									Apple Music <img src="images/apple.svg" alt="">
+								</a>
+							</li>
+							<li>
+								<a href="https://chanchan-official.bandcamp.com/track/worth">
+									Bandcamp <img src="images/bandcamp.svg" alt="">
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+
+				<div class="song-meta">
+					<span>release date: <time datetime="2026-08-30">August 30th, 2026</time></span>
+					<a href="#worth-info">
+						<span class="song-meta-link">song info</span>
+						<svg class="info-icon" viewBox="0 0 16 16" aria-hidden="true">
+							<circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+							<rect x="7.25" y="7" width="1.5" height="5" fill="currentColor"/>
+							<circle cx="8" cy="4.75" r="1" fill="currentColor"/>
+						</svg>
+					</a>
+					<a href="#worth-lyrics"><span class="song-meta-link">lyrics</span></a>
+				</div>
+			</div>
+
+			<!-- song info: worth -->
+			<div id="worth-info" class="song-info" hidden>
+				<div class="row">
+					<div class="column-left song-info-description">
+						<h2 class="section-title">worth</h2>
+						<p>
+							I had complete writer's block, to the point where I started to believe I couldn't write anything new anymore. Then one day I got a huge rush of ideas, along with the urge to write and record something quickly for once. This just spilled out in about five days, vocals and lyrics included. After that I spent about a month refining the lyrics and turning the demo into a finished track.
+						</p>
+						<p>
+							It's probably my most experimental song, and a mash-up of genres: grunge rock, cinematic, botanica, hyperpop. My thoughts were racing and I wanted to try everything at once, so I had a lot of ideas to filter through.
+						</p>
+						<p>
+							I also decided to go darker with the lyrics, and they're probably my bleakest. The song is about how chasing value, worth, and love is self-destructive and pointless in the end. It causes suffering for no reason, so it's better not to bother chasing it at all.
+						</p>
+					</div>
+					<div class="column-right song-info-credits">
+						<h2 class="section-title">Credits</h2>
+						<div class="credits-group">
+							<h3 class="credits-heading">Writing</h3>
+							<dl>
+								<dt>Writer</dt>
+								<dd>Chandler Chilvers</dd>
+							</dl>
+						</div>
+						<div class="credits-group">
+							<h3 class="credits-heading">Production</h3>
+							<dl>
+								<dt>Producer</dt>
+								<dd>Chandler Chilvers</dd>
+								<dt>Mix &amp; Master</dt>
+								<dd>Chandler Chilvers</dd>
+								<dt>Recording Engineer (Vocals)</dt>
+								<dd>Takazo Hall</dd>
+							</dl>
+						</div>
+						<div class="credits-group">
+							<h3 class="credits-heading">Vocals</h3>
+							<dl>
+								<dt>Vocals</dt>
+								<dd>Anonymous</dd>
+								<dt>Vocal Synth</dt>
+								<dd>Miyamai&nbsp;Moca&nbsp;(Synthesizer&nbsp;V)</dd>
+								<dd>Microsoft TalkIt!</dd>
+							</dl>
+						</div>
+						<div class="credits-group">
+							<h3 class="credits-heading">Instruments</h3>
+							<dl>
+								<dt>Drums</dt>
+								<dd>Nathan Acupan</dd>
+								<dt>Guitar (Solo)</dt>
+								<dd>Ty Merritt</dd>
+								<dt>Bass</dt>
+								<dd>Tyler Fraiser</dd>
+								<dt>Piano</dt>
+								<dd>Kaizo Hall</dd>
+								<dt>Violin</dt>
+								<dd>David Anderson</dd>
+							</dl>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- song: connection -->
+			<div id="connection" class="song" hidden>
+				<div class="row">
+					<div class="column-left">
+						<img class="song-cover" src="images/connection.jpg" alt="connection cover art">
+					</div>
+					<div class="column-right">
+						<h2 class="section-title">connection</h2>
+						<ul class="song-links">
+							<li>
+								<a href="https://open.spotify.com/track/22mssdziBfP7cPCaSMRXQe?si=86f2ed8c5191465f">
+									Spotify <img src="images/spotify.svg" alt="">
+								</a>
+							</li>
+							<li>
+								<a href="https://music.youtube.com/watch?v=wgFYryEF_Wc&si=cuAF-AWQLagOAw2d">
+									YouTube Music <img src="images/youtube-music.svg" alt="">
+								</a>
+							</li>
+							<li>
+								<a href="https://music.apple.com/us/song/connection-feat-marvelle/6797792601">
+									Apple Music <img src="images/apple.svg" alt="">
+								</a>
+							</li>
+							<li>
+								<a href="https://chanchan-official.bandcamp.com/track/connection-ft-marvelle">
+									Bandcamp <img src="images/bandcamp.svg" alt="">
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+
+				<div class="song-meta">
+					<span>release date: <time datetime="2026-06-27">June 27th, 2026</time></span>
+					<a href="#connection-info">
+						<span class="song-meta-link">song info</span>
+						<svg class="info-icon" viewBox="0 0 16 16" aria-hidden="true">
+							<circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+							<rect x="7.25" y="7" width="1.5" height="5" fill="currentColor"/>
+							<circle cx="8" cy="4.75" r="1" fill="currentColor"/>
+						</svg>
+					</a>
+					<a href="#connection-lyrics"><span class="song-meta-link">lyrics</span></a>
+				</div>
+			</div>
+
+			<!-- song info: connection -->
+			<div id="connection-info" class="song-info" hidden>
+				<div class="row">
+					<div class="column-left song-info-description">
+						<h2 class="section-title">connection</h2>
+						<p>
+							This started as an instrumental Victoria Nguyen and I wrote together in early 2023. We got stuck after the second verse with no idea where to take it, and it was starting to feel aimless, so we shelved it.
+						</p>
+						<p>
+							Then one morning in early 2026, I woke up with that forgotten verse playing in my head, but different: a bass riff, a more electronic pop-rock sound, and a fourth chord added to the progression.
+						</p>
+						<p>
+							I got permission to finish it. I completely changed the genre and production, spiced up parts of the composition, and found a way to develop it further and wrap it up. Then I wrote the vocal parts to finish it off.
+						</p>
+						<p>
+							Victoria also wrote the piano line, which I only tweaked slightly. And credit to Takazo Hall for suggesting Japanese instead of English for the spoken sections.
+						</p>
+					</div>
+					<div class="column-right song-info-credits">
+						<h2 class="section-title">Credits</h2>
+						<div class="credits-group">
+							<h3 class="credits-heading">Writing</h3>
+							<dl>
+								<dt>Writers</dt>
+								<dd>Chandler Chilvers</dd>
+								<dd>Victoria Nguyen</dd>
+								<dt>Japanese Translation</dt>
+								<dd>Yoko Hall</dd>
+								<dd>Arisa Trombley</dd>
+							</dl>
+						</div>
+						<div class="credits-group">
+							<h3 class="credits-heading">Production</h3>
+							<dl>
+								<dt>Producer</dt>
+								<dd>Chandler Chilvers</dd>
+								<dt>Mix &amp; Master</dt>
+								<dd>Chandler Chilvers</dd>
+								<dt>Recording Engineer (Vocals)</dt>
+								<dd>Takazo Hall</dd>
+							</dl>
+						</div>
+						<div class="credits-group">
+							<h3 class="credits-heading">Vocals</h3>
+							<dl>
+								<dt>Lead</dt>
+								<dd>Marvelle F.</dd>
+								<dt>Spoken</dt>
+								<dd>Arisa Trombley</dd>
+								<dt>Backing (Additional)</dt>
+								<dd>Kaizo Hall</dd>
+							</dl>
+						</div>
+						<div class="credits-group">
+							<h3 class="credits-heading">Instruments</h3>
+							<dl>
+								<dt>Drums (Additional)</dt>
+								<dd>Takazo Hall</dd>
+								<dt>Guitar (Solo)</dt>
+								<dd>Ernie F.</dd>
+							</dl>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- song: good.morning -->
+			<div id="good-morning" class="song" hidden>
+				<div class="row">
+					<div class="column-left">
+						<img class="song-cover" src="images/good-morning.jpg" alt="good.morning cover art">
+					</div>
+					<div class="column-right">
+						<h2 class="section-title">good.morning</h2>
+						<ul class="song-links">
+							<li>
+								<a href="https://open.spotify.com/album/1U814J9CWDsbaUyUHiWBOq?si=UnhP_J_iSeGozOB9psO6Lw">
+									Spotify <img src="images/spotify.svg" alt="">
+								</a>
+							</li>
+							<li>
+								<a href="https://music.youtube.com/playlist?list=OLAK5uy_lYcB12ftzizw9aDXbdgwfL7cv2FlbVk4c&si=f2A-8BjW3qDWByKN">
+									YouTube Music <img src="images/youtube-music.svg" alt="">
+								</a>
+							</li>
+							<li>
+								<a href="https://music.apple.com/us/album/good-morning-single/1877823825">
+									Apple Music <img src="images/apple.svg" alt="">
+								</a>
+							</li>
+							<li>
+								<a href="https://chanchan-official.bandcamp.com/album/good-morning-ft-reese-velez">
+									Bandcamp <img src="images/bandcamp.svg" alt="">
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+
+				<div class="song-meta">
+					<span>release date: <time datetime="2026-02-17">February 17th, 2026</time></span>
+					<a href="#good-morning-info">
+						<span class="song-meta-link">song info</span>
+						<svg class="info-icon" viewBox="0 0 16 16" aria-hidden="true">
+							<circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+							<rect x="7.25" y="7" width="1.5" height="5" fill="currentColor"/>
+							<circle cx="8" cy="4.75" r="1" fill="currentColor"/>
+						</svg>
+					</a>
+					<a href="#good-morning-lyrics"><span class="song-meta-link">lyrics</span></a>
+				</div>
+			</div>
+
+			<!-- song info: good.morning -->
+			<div id="good-morning-info" class="song-info" hidden>
+				<div class="row">
+					<div class="column-left song-info-description">
+						<h2 class="section-title">good.morning</h2>
+						<p>
+							This one started as a partial demo from 2021, back when I was just having fun imitating that late-90s summer hit sound. A few years later I decided to turn it into a full song, but I couldn't use the demo's chorus anymore since it had already gone into "Where I'm Meant to Be." Everything new I tried sounded generic, so I changed keys halfway through, then doubled that because the chorus was too short.
+						</p>
+						<p>
+							I wasn't happy with the synth vocals on here::then::gone and really wanted a real singer this time, so I finally reached out to someone I knew for help.
+						</p>
+						<p>
+							I also wanted to write something more serious, almost like a diary entry based on my own experiences. The lyrics are still rough and a bit on the nose, but at least there's a little narrative going on.
+						</p>
+					</div>
+					<div class="column-right song-info-credits">
+						<h2 class="section-title">Credits</h2>
+						<div class="credits-group">
+							<h3 class="credits-heading">Writing</h3>
+							<dl>
+								<dt>Writer</dt>
+								<dd>Chandler Chilvers</dd>
+							</dl>
+						</div>
+						<div class="credits-group">
+							<h3 class="credits-heading">Production</h3>
+							<dl>
+								<dt>Producer</dt>
+								<dd>Chandler Chilvers</dd>
+								<dt>Mixing Engineer</dt>
+								<dd>Chandler Chilvers</dd>
+								<dt>Mastering Engineer</dt>
+								<dd>Michael White</dd>
+								<dt>Recording Engineer (Drums)</dt>
+								<dd>Nick Richmond</dd>
+							</dl>
+						</div>
+						<div class="credits-group">
+							<h3 class="credits-heading">Vocals</h3>
+							<dl>
+								<dt>Lead</dt>
+								<dd>Reese Velez</dd>
+							</dl>
+						</div>
+						<div class="credits-group">
+							<h3 class="credits-heading">Instruments</h3>
+							<dl>
+								<dt>Drums</dt>
+								<dd>Nathan Acupan</dd>
+								<dt>Guitar (Solo)</dt>
+								<dd>Ty Merritt</dd>
+							</dl>
+						</div>
+					</div>
+				</div>
+			</div>
+
+
+			<!-- song: here::then::gone -->
+			<div id="here-then-gone" class="song" hidden>
+				<div class="row">
+					<div class="column-left">
+						<img class="song-cover" src="images/here-then-gone.jpg" alt="here::then::gone cover art">
+					</div>
+					<div class="column-right">
+						<h2 class="section-title">here::then::gone</h2>
+						<ul class="song-links">
+							<li>
+								<a href="https://open.spotify.com/track/3u13AO3vSY5swQxJG6jRfW?si=ce1bc6e6a90c4f66">
+									Spotify <img src="images/spotify.svg" alt="">
+								</a>
+							</li>
+							<li>
+								<a href="https://music.youtube.com/watch?v=kaDtSG4wYsM&si=ZTGm_XVNVkEyD8Lh">
+									YouTube Music <img src="images/youtube-music.svg" alt="">
+								</a>
+							</li>
+							<li>
+								<a href="https://music.apple.com/us/song/here-then-gone/1882308796">
+									Apple Music <img src="images/apple.svg" alt="">
+								</a>
+							</li>
+							<li>
+								<a href="https://chanchan-official.bandcamp.com/track/here-then-gone">
+									Bandcamp <img src="images/bandcamp.svg" alt="">
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+
+				<div class="song-meta">
+					<span>release date: <time datetime="2025-08-31">August 31st, 2025</time></span>
+					<a href="#here-then-gone-info">
+						<span class="song-meta-link">song info</span>
+						<svg class="info-icon" viewBox="0 0 16 16" aria-hidden="true">
+							<circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+							<rect x="7.25" y="7" width="1.5" height="5" fill="currentColor"/>
+							<circle cx="8" cy="4.75" r="1" fill="currentColor"/>
+						</svg>
+					</a>
+					<a href="#here-then-gone-lyrics"><span class="song-meta-link">lyrics</span></a>
+				</div>
+			</div>
+
+			<!-- song info: here::then::gone -->
+			<div id="here-then-gone-info" class="song-info" hidden>
+				<div class="row">
+					<div class="column-left song-info-description">
+						<h2 class="section-title">here::then::gone</h2>
+						<p>
+							This one started as an opening theme I wrote for a student short film back in 2021. It was meant to be a cute, 90s-style anime opening, and the reference I was given was the Cardcaptor Sakura opening. That was one of the most fun short films I've composed for. Later I reworked it into a full song with vocals and a different sound.
+						</p>
+						<p>
+							Like 2:steps, I didn't want to work with other people, so I stuck with a vocal synth, this time Synthesizer V. That meant continuing to lean into the quirky, slightly cringe style: cutesy and weeby. But I also decided to go for a more Y2K sound and add a bit of rock edge in the choruses.
+						</p>
+						<p>
+							The lyrics are still rough, except maybe the dream part. That was a real dream.
+						</p>
+					</div>
+					<div class="column-right song-info-credits">
+						<h2 class="section-title">Credits</h2>
+						<div class="credits-group">
+							<h3 class="credits-heading">Writing</h3>
+							<dl>
+								<dt>Writer</dt>
+								<dd>Chandler Chilvers</dd>
+							</dl>
+						</div>
+						<div class="credits-group">
+							<h3 class="credits-heading">Production</h3>
+							<dl>
+								<dt>Producer</dt>
+								<dd>Chandler Chilvers</dd>
+								<dt>Mix &amp; Master</dt>
+								<dd>Chandler Chilvers</dd>
+							</dl>
+						</div>
+						<div class="credits-group">
+							<h3 class="credits-heading">Vocals</h3>
+							<dl>
+								<dt>Vocal Synth</dt>
+								<dd>Mai (Synthesizer V)</dd>
+							</dl>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- song: 2:steps -->
+			<div id="2-steps" class="song" hidden>
+				<div class="row">
+					<div class="column-left">
+						<img class="song-cover" src="images/2-steps.jpg" alt="2:steps cover art">
+					</div>
+					<div class="column-right">
+						<h2 class="section-title">2:steps</h2>
+						<ul class="song-links">
+							<li>
+								<a href="https://open.spotify.com/track/3yDKFZDWZzo0OpGx58JiTs?si=8c02512a3bfd4cf7">
+									Spotify <img src="images/spotify.svg" alt="">
+								</a>
+							</li>
+							<li>
+								<a href="https://music.youtube.com/watch?v=Fw9b4CLzH30&si=FWz7FeBwbQimGlLa">
+									YouTube Music <img src="images/youtube-music.svg" alt="">
+								</a>
+							</li>
+							<li>
+								<a href="https://music.apple.com/us/song/2-steps/1882309359">
+									Apple Music <img src="images/apple.svg" alt="">
+								</a>
+							</li>
+							<li>
+								<a href="https://chanchan-official.bandcamp.com/track/2-steps">
+									Bandcamp <img src="images/bandcamp.svg" alt="">
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+
+				<div class="song-meta">
+					<span>release date: <time datetime="2025-04-05">April 5th, 2025</time></span>
+					<a href="#2-steps-info">
+						<span class="song-meta-link">song info</span>
+						<svg class="info-icon" viewBox="0 0 16 16" aria-hidden="true">
+							<circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+							<rect x="7.25" y="7" width="1.5" height="5" fill="currentColor"/>
+							<circle cx="8" cy="4.75" r="1" fill="currentColor"/>
+						</svg>
+					</a>
+					<a href="#2-steps-lyrics"><span class="song-meta-link">lyrics</span></a>
+				</div>
+			</div>
+
+			<!-- song info: 2:steps -->
+			<div id="2-steps-info" class="song-info" hidden>
+				<div class="row">
+					<div class="column-left song-info-description">
+						<h2 class="section-title">2:steps</h2>
+						<p>
+							2:steps was a lot of firsts: my first release, my first try at writing lyrics, and my first time using VOCALOID.
+						</p>
+						<p>
+							At the time I didn't want to work with other people, but I also couldn't sing. So I looked for workarounds: autotune, vocoders, and eventually vocal synths. VOCALOID started as a joke idea, but it grew on me.
+						</p>
+						<p>
+							Since I was going the VOCALOID route anyway, I leaned into a quirky, intentionally cringe style instead of alt rock, and went more electronic while I was at it. The result is rough all around, with some corny, generic motivational lyrics.
+						</p>
+					</div>
+					<div class="column-right song-info-credits">
+						<h2 class="section-title">Credits</h2>
+						<div class="credits-group">
+							<h3 class="credits-heading">Writing</h3>
+							<dl>
+								<dt>Writer</dt>
+								<dd>Chandler Chilvers</dd>
+							</dl>
+						</div>
+						<div class="credits-group">
+							<h3 class="credits-heading">Production</h3>
+							<dl>
+								<dt>Producer</dt>
+								<dd>Chandler Chilvers</dd>
+								<dt>Mix &amp; Master</dt>
+								<dd>Chandler Chilvers</dd>
+							</dl>
+						</div>
+						<div class="credits-group">
+							<h3 class="credits-heading">Vocals</h3>
+							<dl>
+								<dt>Vocal Synth</dt>
+								<dd>Haruka (VOCALOID)</dd>
+							</dl>
+						</div>
+						<div class="credits-group">
+							<h3 class="credits-heading">Instruments</h3>
+							<dl>
+								<dt>Trumpet</dt>
+								<dd>Takazo Hall</dd>
+								<dt>Violin &amp; Viola</dt>
+								<dd>Victoria Nguyen</dd>
+							</dl>
+						</div>
+					</div>
+				</div>
+			</div>
+
+
+			<!-- lyrics: Where I'm Meant to Be -->
+			<div id="where-im-meant-to-be-lyrics" class="lyrics-view" hidden>
+				<h2 class="section-title">Where I'm Meant to Be</h2>
+					<p class="lyrics-note">* Lyrics in collaboration w/ Victoria Nguyen (Atara Ara)</p>
+				<section class="lyrics-text">
+					<div class="verse">
+						<p>Dying to be the same<br>
+						As I was before I met you<br>
+						Don't wanna sleep away<br>
+						The moments that I run to</p>
+					</div>
+					<div class="verse">
+						<p>'Cause the world just feels so sterile now<br>
+						And no one seems to mind<br>
+						Did you notice how the colors seem to fade?</p>
+					</div>
+					<div class="verse">
+						<p>I found a picture<br>
+						It reminds me of a little while<br>
+						Where a smile could last a while<br>
+						And the world was really mine</p>
+					</div>
+					<div class="verse">
+						<p>When did I turn into the one I always hated?<br>
+						How did this happen? Now I'm always feeling jaded</p>
+					</div>
+					<div class="verse">
+						<p>How could I know if this is where I'm meant to be?<br>
+						If I'm always looking back at the shadows<br>
+						Reaching for what used to be</p>
+					</div>
+					<div class="verse">
+						<p>Oh it all comes back now<br>
+						And I think I know how</p>
+					</div>
+					<div class="verse">
+						<p>One look in the mirror<br>
+						An older self stares back at me<br>
+						With a smile that's been gone a while<br>
+						A smile that broke free</p>
+					</div>
+					<div class="verse">
+						<p>As time moves on<br>
+						It's all the same old song<br>
+						It scares me how my life here keeps on racing</p>
+					</div>
+					<div class="verse">
+						<p>How could I know if this is where I'm meant to be?<br>
+						If I'm always looking back at the shadows<br>
+						Reaching for what used to be</p>
+					</div>
+					<div class="verse">
+						<p>Oh it's time to set free<br>
+						For the whole world to see<br>
+						This change begins with me</p>
+					</div>
+					<div class="verse">
+						<p>'Cause the world just feels so sterile now<br>
+						And it's no one's fault but mine<br>
+						Oh life's too short<br>
+						I'm running out of time</p>
+					</div>
+					<div class="verse">
+						<p>Dying to be the same<br>
+						As I was before I met you<br>
+						I won't sleep away<br>
+						The moments that I run to</p>
+					</div>
+				</section>
+			</div>
+
+			<!-- lyrics: worth -->
+			<div id="worth-lyrics" class="lyrics-view" hidden>
+				<h2 class="section-title">worth</h2>
+				<section class="lyrics-text">
+					<div class="verse">
+						<p>For so long<br>
+						I've walked this earth<br>
+						Walked so long<br>
+						I know my worth<br>
+						Just nothing<br>
+						No one<br>
+						Nowhere</p>
+					</div>
+					<div class="verse">
+						<p>Oh<br>
+						Something given<br>
+						Nothing earned<br>
+						Maybe I just should've learned<br>
+						That love's just being useful</p>
+					</div>
+					<div class="verse">
+						<p>Nothing<br>
+						No one<br>
+						Not earned<br>
+						Not home</p>
+					</div>
+					<div class="verse">
+						<p>No home<br>
+						No use<br>
+						Tied love into a noose</p>
+					</div>
+					<div class="verse">
+						<p>This isn't by flaw<br>
+						This is by design<br>
+						Being thrust into this world<br>
+						Does not earn a place in it</p>
+					</div>
+					<div class="verse">
+						<p>All hope ends with the real<br>
+						That's it<br>
+						Goddamn<br>
+						There's no faith to hide the feel</p>
+					</div>
+					<div class="verse">
+						<p>Another turn<br>
+						Another fall<br>
+						If I could<br>
+						Try again<br>
+						I'd blow it all</p>
+					</div>
+					<div class="verse">
+						<p>Tried so hard<br>
+						Tried to be something<br>
+						Tried to be enough<br>
+						I tried to make myself wanted</p>
+					</div>
+					<div class="verse">
+						<p>Oh<br>
+						Maybe this is it?<br>
+						No<br>
+						There's no turning back now</p>
+					</div>
+					<div class="verse">
+						<p>One final hope which dies in nowhere<br>
+						F**k it<br>
+						That's life<br>
+						The odds were never fair</p>
+					</div>
+					<div class="verse">
+						<p>One final turn<br>
+						One final fall<br>
+						I know that<br>
+						In the end<br>
+						I'll throw it all</p>
+					</div>
+					<div class="verse">
+						<p>No more<br>
+						No more<br>
+						No more<br>
+						No more<br>
+						No more<br>
+						No more</p>
+					</div>
+				</section>
+			</div>
+
+			<!-- lyrics: connection -->
+			<div id="connection-lyrics" class="lyrics-view" hidden>
+				<h2 class="section-title">connection</h2>
+				<section class="lyrics-text">
+					<div class="verse">
+						<p>The older I've become<br>
+						My patience begins to wear thin<br>
+						Compassion, what's the use?<br>
+						Tolerating persistent abuse</p>
+					</div>
+					<div class="verse">
+						<p>Just shut up<br>
+						And shut down<br>
+						Let it happen<br>
+						Get pushed around</p>
+					</div>
+					<div class="verse">
+						<p>Don't speak out<br>
+						Don't freak out<br>
+						Stay calm<br>
+						And let it play out</p>
+					</div>
+					<div class="verse">
+						<p>どーでもいい、どうせ人はこんなもん<br>
+						短いこの人生 誰かの中で消えていく</p>
+					</div>
+					<div class="verse">
+						<p>Play it cool<br>
+						And play it safe<br>
+						Let it slide<br>
+						Accommodate, oh</p>
+					</div>
+					<div class="verse">
+						<p>I kept it smooth<br>
+						I kept it light<br>
+						Never risked a single fight<br>
+						And yet I</p>
+					</div>
+					<div class="verse">
+						<p>Let it grow<br>
+						And let it rot<br>
+						Let it linger as an afterthought</p>
+					</div>
+					<div class="verse">
+						<p>Stay silent for my protection<br>
+						That's just the price of a human connection</p>
+					</div>
+					<div class="verse">
+						<p>You know I'll keep the peace<br>
+						Sign my soul onto a lease<br>
+						Don't worry I know my place<br>
+						I'll give my all<br>
+						Just to save face</p>
+					</div>
+					<div class="verse">
+						<p>Now shut up<br>
+						And stand down<br>
+						Shut your mouth<br>
+						Don't you know who runs this town?</p>
+					</div>
+					<div class="verse">
+						<p>You're useful<br>
+						You're useless<br>
+						I love you on a utility basis</p>
+					</div>
+					<div class="verse">
+						<p>妥協ってさ 少しくらい痛むものだと思ってた<br>
+						でもみんなの居場所を作るたびに<br>
+						気づけば自分の居場所だけ作らなかった</p>
+					</div>
+					<div class="verse">
+						<p>Play it cool<br>
+						And play it safe<br>
+						Let it slide<br>
+						Accommodate</p>
+					</div>
+					<div class="verse">
+						<p>Keep the peace<br>
+						And pay the price<br>
+						Let it go<br>
+						'Cause I'm so damn nice</p>
+					</div>
+					<div class="verse">
+						<p>I chose silence<br>
+						And I chose loss<br>
+						Every line I just let it cross<br>
+						And now I</p>
+					</div>
+					<div class="verse">
+						<p>I wall up for my protection<br>
+						Why even bother with another connection?</p>
+					</div>
+					<div class="verse">
+						<p>Now shut up<br>
+						And sit down<br>
+						Don't you love me?<br>
+						Come on just say it now</p>
+					</div>
+					<div class="verse">
+						<p>"I love you"<br>
+						"I love this"<br>
+						"You've got a love that I just cannot resist"</p>
+					</div>
+				</section>
+			</div>
+
+			<!-- lyrics: good.morning -->
+			<div id="good-morning-lyrics" class="lyrics-view" hidden>
+				<h2 class="section-title">good.morning</h2>
+				<section class="lyrics-text">
+					<div class="verse">
+						<p>Just the morning after<br>
+						Nothing felt so off</p>
+					</div>
+					<div class="verse">
+						<p>Then it suddenly hit me<br>
+						That you really were gone<br>
+						Oh, you really were gone</p>
+					</div>
+					<div class="verse">
+						<p>In bed<br>
+						I'd lie<br>
+						I cried my eyes out<br>
+						'Til they'd dry</p>
+					</div>
+					<div class="verse">
+						<p>In bed<br>
+						I'd lie<br>
+						And I cried my eyes out</p>
+					</div>
+					<div class="verse">
+						<p>Oh I wish I was<br>
+						A better daughter<br>
+						Held your hand<br>
+						To make you stronger, oh</p>
+					</div>
+					<div class="verse">
+						<p>I failed you<br>
+						I could have been by your side<br>
+						And tried</p>
+					</div>
+					<div class="verse">
+						<p>To think I'll live<br>
+						The rest of this lie<br>
+						Oh why smile?<br>
+						All I ever did was hide</p>
+					</div>
+					<div class="verse">
+						<p>Where are you?<br>
+						So many times I cried out<br>
+						For your voice</p>
+					</div>
+					<div class="verse">
+						<p>Wish I was<br>
+						A better daughter<br>
+						Held your hand<br>
+						To make you stronger</p>
+					</div>
+					<div class="verse">
+						<p>In bed<br>
+						I'd lie<br>
+						I cried my eyes out<br>
+						'Til they'd dry</p>
+					</div>
+					<div class="verse">
+						<p>In bed<br>
+						I'd lie<br>
+						And I cried my eyes out</p>
+					</div>
+					<div class="verse">
+						<p>With time these wounds don't heal<br>
+						A sin that's forged in steel, oh<br>
+						To waste such a precious bond</p>
+					</div>
+					<div class="verse">
+						<p>You always were<br>
+						The perfect mother<br>
+						How time flies<br>
+						Now we've grown further</p>
+					</div>
+					<div class="verse">
+						<p>I loved you<br>
+						Just wish I made that love<br>
+						So clear</p>
+					</div>
+					<div class="verse">
+						<p>And if there is<br>
+						Some God in the sky<br>
+						Well God damn<br>
+						You let a good one die</p>
+					</div>
+					<div class="verse">
+						<p>I lost you<br>
+						Ripped right out from my arms<br>
+						I cried<br>
+						I cried into the sky</p>
+					</div>
+					<div class="verse">
+						<p>Why even call myself a daughter?</p>
+					</div>
+				</section>
+			</div>
+
+			<!-- lyrics: here::then::gone -->
+			<div id="here-then-gone-lyrics" class="lyrics-view" hidden>
+				<h2 class="section-title">here::then::gone</h2>
+				<section class="lyrics-text">
+					<div class="verse">
+						<p>Friends come, and friends go<br>
+						Bonds like tides that ebb and flow<br>
+						Some hold fast<br>
+						Yet never last<br>
+						The water dries up from the roots below</p>
+					</div>
+					<div class="verse">
+						<p>Oh, how I wish these moments could last<br>
+						Just a little bit longer<br>
+						Oh —<br>
+						And it hurts so much, these bonds<br>
+						When they're a little bit stronger</p>
+					</div>
+					<div class="verse">
+						<p>It just pains me<br>
+						To live<br>
+						And to see them come and go<br>
+						And who's to blame?<br>
+						I don't know</p>
+					</div>
+					<div class="verse">
+						<p>I saw a friend last night<br>
+						In a dream — it's been so long<br>
+						Her face lit up<br>
+						And she asked where I had gone</p>
+					</div>
+					<div class="verse">
+						<p>Oh, how I wish that moment could last<br>
+						Just a little bit longer<br>
+						Oh —<br>
+						Even in a dream, this pain<br>
+						Just hits a little bit harder</p>
+					</div>
+					<div class="verse">
+						<p>Oo —<br>
+						Oh —</p>
+					</div>
+					<div class="verse">
+						<p>And so another one gone<br>
+						And gone<br>
+						Oh God<br>
+						They're here, then gone<br>
+						And it breaks my heart<br>
+						It makes me break down</p>
+					</div>
+					<div class="verse">
+						<p>Oo —<br>
+						Oh, oh —</p>
+					</div>
+					<div class="verse">
+						<p>And it's all my fault</p>
+					</div>
+				</section>
+			</div>
+
+			<!-- lyrics: 2:steps -->
+			<div id="2-steps-lyrics" class="lyrics-view" hidden>
+				<h2 class="section-title">2:steps</h2>
+				<section class="lyrics-text">
+					<div class="verse">
+						<p>Wake up, the day slips by<br>
+						Another day slips through my hands<br>
+						Oh, why can't life just slow down?<br>
+						Can't have a moment to appreciate<br>
+						What's 'round</p>
+					</div>
+					<div class="verse">
+						<p>But no, I have to go<br>
+						Have to keep on moving<br>
+						'Til my body says no — oh, oh<br>
+						When the curtain falls<br>
+						And it's time to end the show</p>
+					</div>
+					<div class="verse">
+						<p>Two steps, oh, I'm going to break<br>
+						Another<br>
+						Two steps that I'm going to take<br>
+						I guess I'll<br>
+						Fall<br>
+						Gonna take a leap and risk it all</p>
+					</div>
+					<div class="verse">
+						<p>Relax, just take a breath<br>
+						Just try to stay calm<br>
+						You got this — don't think wrong<br>
+						It's in your palm<br>
+						This moment's yours<br>
+						Pull together, you must be strong</p>
+					</div>
+					<div class="verse">
+						<p>With all that's wrong<br>
+						With steady hands, you will carry on<br>
+						It won't be long<br>
+						When you put in the effort, you'll find that song<br>
+						Keep hold, and you'll find that very song<br>
+						With time, you will find your song</p>
+					</div>
+					<div class="verse">
+						<p>Two steps, oh, I'm going to break<br>
+						Another<br>
+						Two steps that I'm going to take<br>
+						I know I'll<br>
+						Fall<br>
+						Gonna take this leap<br>
+						Gonna take it all</p>
+					</div>
+					<div class="verse">
+						<p>The greatest glory in living<br>
+						Lies not in never falling,<br>
+						But in rising<br>
+						Every time we fall</p>
+					</div>
+				</section>
+			</div>
+
+		</div>
 	</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	<!--
-    <span>Thank you!</span>
+
+
 	-->
 
-	<div class="links">
-		<a href="https://open.spotify.com/artist/7kiuRYqhhQ9uzmbj5DdvnX?si=ymqdBRXcTS-7Nnq6hfHTCQ" title="spotify">
-			<img src="images/spotify.svg" alt="spotify">
-		</a>
-
-		<a href="https://music.apple.com/us/artist/chan-chan/1854172151" title="apple music">
-			<img src="images/apple.svg" alt="apple music">
-		</a>
-
-        <a href="https://www.instagram.com/chan.chan_official/" title="instagram">
-			<img src="images/instagram.svg" alt="instagram">
-		</a>
-
-        <a href="https://music.youtube.com/channel/UCRoDVnDPvYOejCMXvYPT9Og" title="youtube">
-			<img src="images/youtube-music.svg" alt="YouTube Music">
-		</a>
-
-		<a href="https://chanchan-official.bandcamp.com/" title="bandcamp">
-			<img src="images/bandcamp.svg" alt="bandcamp">
-		</a>
-
-	</div>
-
-	<div class="more-links accordion">
-		<button id="moreLinksBtn"
-				class="accordion-trigger"
-				aria-expanded="false"
-				aria-controls="more-links">
-			more links ▶▶
-		</button>
-
-		<ul id="more-links" class="accordion-panel" hidden>
-			<li><a href="https://soundcloud.com/chanchan-official"><img src="images/soundcloud.svg">soundcloud</a></li>
-			<!--
-			<li><a href="https://chanchanworld.newgrounds.com/"><img src="images/newgrounds.svg">newgrounds</a></li>
-			-->
-			<li><a href="https://www.amazon.com/music/player/artists/B0FY7216HY/chan-chan"><img src="images/amazon.svg">amazon music</a></li>
-			<li><a href="https://xhslink.com/m/7OWVEHe4ZbO"><img src="images/xhs.svg">小红书 / rednote</a></li>
-			
-			<!--
-			<li class="affiliate-title">affiliates ♥</li>
-			<li class="affiliate-buttons">
-				<a href="https://www.instagram.com/atara_ara" title="atara ara">
-					<img src="images/affiliate-atara-ara.svg" width="176" height="auto" alt="">
-				</a>
-
-				<a href="https://www.instagram.com/zobrozofficial" title="zo broz">
-					<img src="images/affiliate-zo-broz.svg" width="88" height="31" alt="">
-				</a>
-			</li>
-			-->
-		</ul>
-	</div>
 	<footer class="site-credit">
 		cнan.cнan (Chandler Chilvers) - songwriter, producer, audio engineer.
 	</footer>
