@@ -1,0 +1,19 @@
+/* ---------- Email ---------- */
+#email {
+  width: min(460px, calc(100vw - 104px));
+}
+
+.email-error {
+  font-size: 12px;
+  color: white;
+}
+
+#email-sent {
+  min-width: 300px;
+  padding: 20px 10px 10px;
+}
+
+@media (max-width: 520px) {
+  #email { width: calc(100vw - 48px); }   /* 12px page padding + window border + content padding */
+  #email-sent { min-width: 0; }
+}

@@ -21,3 +21,10 @@ hr {
 	margin: 10px 0;
 }
 
+
+/* Phones: less space around the window */
+@media (max-width: 520px) {
+	body {
+		padding: 40px 12px;
+	}
+}

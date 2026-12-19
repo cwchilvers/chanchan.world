@@ -74,8 +74,8 @@ Star.prototype.Draw = function () {
         this.H++;
     }
 
-    if (this.X + this.W < 0 | this.X > field.width |
-        this.Y + this.H < 0 | this.Y > field.height)
+    if (this.X + this.W < -MAX_SHIFT | this.X > field.width + MAX_SHIFT |
+        this.Y + this.H < -MAX_SHIFT | this.Y > field.height + MAX_SHIFT)
         {
             delete stars[this.ID];
             numStars--;
@@ -88,13 +88,37 @@ Star.prototype.Draw = function () {
 field.width = window.innerWidth;
 field.height = window.innerHeight;
 
+// Steering: starfield shifts opposite to the mouse, eased
+var MAX_SHIFT = 150;   // px at the screen edge
+var EASE = 0.08;      // 0-1, lower = floatier
+var targetX = 0, targetY = 0, offX = 0, offY = 0;
+var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (!reduceMotion) {
+    window.addEventListener("pointermove", function (e) {
+        var nx = (e.clientX / window.innerWidth) * 2 - 1;  // -1..1
+        var ny = (e.clientY / window.innerHeight) * 2 - 1;
+        targetX = -nx * MAX_SHIFT;
+        targetY = -ny * MAX_SHIFT;
+    });
+    document.addEventListener("mouseleave", function () {
+        targetX = 0;
+        targetY = 0;
+    });
+}
+
 function draw() {
     if (field.width != window.innerWidth)
         field.width = window.innerWidth;
     if (field.height != window.innerHeight)
         field.height = window.innerHeight;
 
+    offX += (targetX - offX) * EASE;
+    offY += (targetY - offY) * EASE;
+
+    f.setTransform(1, 0, 0, 1, 0, 0);
     f.clearRect(0, 0, field.width, field.height);
+    f.setTransform(1, 0, 0, 1, offX, offY);
 
     for (var i = numStars; i < starsToDraw; i++) {
         new Star();
