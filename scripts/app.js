@@ -151,19 +151,70 @@ document.addEventListener("play", function (e) { e.target.muted = muted; }, true
 soundBtn.addEventListener("click", toggleMute);
 applyMute();
 
+// ---------- Sound effects ----------
+var SFX_VOLUME = 0.7;
+var sfx = {
+    home:    new Audio("audio/sfx/home.mp3"),
+    forward: new Audio("audio/sfx/forward.mp3"),
+    back:    new Audio("audio/sfx/back.mp3")
+};
+Object.keys(sfx).forEach(function (k) {
+    sfx[k].preload = "auto";
+    sfx[k].volume = SFX_VOLUME;
+});
+
+function playSfx(name) {
+    var a = sfx[name];
+    if (!a) return;
+    // Same rule as the sound button: silent unless sound is on
+    if (muted || !musicStarted) return;
+    // Anti-spam: ignore if this sound is still playing
+    if (!a.paused && !a.ended) return;
+    a.currentTime = 0;
+    a.muted = false;
+    a.play().catch(function () {});
+}
+
 // ---------- Buttons ----------
 enterBtn.addEventListener("click", function () {
     startMusic();   // must run inside the click for autoplay rules
     applyMute();
+    playSfx("home");
     go("home");
 });
 
-homeBtn.addEventListener("click", function () { go("home"); });
+homeBtn.addEventListener("click", function () {
+    playSfx("home");
+    go("home");
+});
 
 // Back goes to the view's parent (music -> home, home -> welcome)
 backBtn.addEventListener("click", function () {
     var parent = VIEWS[current] && VIEWS[current].parent;
-    if (parent) go(parent);
+    if (!parent) return;
+    playSfx("back");
+    go(parent);
+});
+
+// Links: in-site pages and external links play "forward"
+document.addEventListener("click", function (e) {
+    var link = e.target.closest("a[href]");
+    if (!link) return;
+    var href = link.getAttribute("href");
+
+    if (href.charAt(0) === "#") {
+        if (VIEWS[href.slice(1)] && href.slice(1) !== current) playSfx("forward");
+        return;
+    }
+
+    // External link
+    playSfx("forward");
+    var newTab = link.target === "_blank" || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0;
+    if (!newTab && !muted && musicStarted) {
+        // Give the sound a moment before leaving the page
+        e.preventDefault();
+        setTimeout(function () { location.href = link.href; }, 150);
+    }
 });
 
 // ---------- Email form ----------
