@@ -77,7 +77,7 @@ window.addEventListener("hashchange", function () {
 
 // ---------- Music ----------
 var TRACK = "audio/music/good-morning-8bit.mp3";
-var VOLUME = 0.6;
+var VOLUME = 1;
 var ctx, gain, fallbackAudio, musicStarted = false;
 
 // Remember mute choice between visits
@@ -152,7 +152,7 @@ soundBtn.addEventListener("click", toggleMute);
 applyMute();
 
 // ---------- Sound effects ----------
-var SFX_VOLUME = 0.7;
+var SFX_VOLUME = 0.9;
 var sfx = {
     home:    new Audio("audio/sfx/home.mp3"),
     forward: new Audio("audio/sfx/forward.mp3"),
