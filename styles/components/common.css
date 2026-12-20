@@ -1,0 +1,60 @@
+/* Shared bits: section titles, two-column layout, text links, icon link row */
+
+/* Links */
+.links {
+	display: flex;
+	gap: 20px;
+	align-items: center;
+	justify-content: center;
+}
+
+.links img {
+	width: 25px;
+}
+
+.border-bottom {
+  border-bottom: solid 1px white;
+}
+
+/* Text link hover */
+@media (hover: hover) {
+  .content a:hover {
+    text-decoration: underline;
+  }
+}
+
+.content a:focus-visible {
+  text-decoration: underline;
+}
+
+/* Icon-only links: no underline */
+@media (hover: hover) {
+  .links a:hover {
+    text-decoration: none;
+  }
+}
+
+.links a:focus-visible {
+  text-decoration: none;
+}
+
+/* Section titles */
+.section-title {
+  font-weight: bold;
+}
+
+.section-title--left {
+  text-align: left;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+/* Two columns: right one right-aligned, left one left-aligned */
+.column-right {
+  margin-left: auto;
+  text-align: right;
+}
+
+.column-left {
+  text-align: left;
+}

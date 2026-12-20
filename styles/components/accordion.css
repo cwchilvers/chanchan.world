@@ -1,0 +1,49 @@
+/* "more links" accordion on Home */
+
+/* Accordion */
+.accordion-trigger {
+  margin-top: 15px;
+  padding: 4px 12px;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  font-size: 12px;
+}
+
+.accordion-panel {
+  overflow: hidden;
+  height: 0;
+  transition: height 200ms ease;
+  margin: 8px 0 0 0;
+  text-align: left;
+  display: grid;
+}
+
+.accordion-panel > li {
+  margin: 10px 0;
+}
+
+.accordion-panel img {
+  width: 15px;
+  margin-right: 10px
+}
+
+/* More links: trigger centered, list left */
+.more-links {
+  text-align: center;
+}
+
+/* More links trigger: invert on hover */
+@media (hover: hover) {
+  .accordion-trigger:hover {
+    background: white;
+    color: black;
+    text-decoration: none;
+  }
+}
+
+.accordion-trigger:focus-visible {
+  background: white;
+  color: black;
+  text-decoration: none;
+}

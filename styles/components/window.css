@@ -1,0 +1,137 @@
+/* Window: frame, open/close animation, title bar and its buttons, starfield, footer */
+
+/* Stars */
+#stars {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  display: block;
+  background: #000;
+}
+
+/* content */
+.content {
+  border-top: solid 2px white;
+  padding: 10px;
+}
+
+/* Footer credit */
+.site-credit {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 8px;
+  color: #474747;
+  padding: 10px 0;
+  background: black;
+  z-index: 50;
+}
+
+.window {
+  border: 2px solid white;
+  background-color: black;
+  animation: window-open 450ms cubic-bezier(.2, .8, .2, 1) 150ms both;
+}
+
+/* Add .is-closing with JS before swapping content */
+.window.is-closing {
+  animation: window-close 220ms ease-in both;
+}
+
+@keyframes window-open {
+  0%   { clip-path: inset(50% 50% 50% 50%); }   /* nothing */
+  30%  { clip-path: inset(calc(50% - 1px) 0 calc(50% - 1px) 0); } /* thin line across */
+  100% { clip-path: inset(0 0 0 0); }           /* fully open */
+}
+
+@keyframes window-close {
+  0%   { clip-path: inset(0 0 0 0); }
+  70%  { clip-path: inset(calc(50% - 1px) 0 calc(50% - 1px) 0); }
+  100% { clip-path: inset(50% 50% 50% 50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .window, .window.is-closing { animation: none; }
+}
+
+.window-title-bar {
+  background-color: white;
+  color: black;
+  display: flex;
+  justify-content: space-between;
+  border: solid black 2px;
+  align-items: center;
+  padding: 4px 4px 4px 10px;
+}
+
+.window-title {
+  font-weight: bold;
+  flex: 1 1 auto;
+  min-width: 0;              /* lets it shrink inside the flex row */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+  margin-right: 8px;
+}
+
+.window-navigation {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.window-navigation button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.button-back,
+.button-home,
+.button-sound {
+  border: outset 3px black;
+  padding: 2px 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.button-back:disabled,
+.button-home:disabled {
+  border: outset 3px #c2c2c2;
+  color: #c2c2c2;
+  cursor: default;
+  pointer-events: none;
+}
+
+.button-home:disabled img {
+  opacity: 0.2;
+}
+
+/* Title bar divider + sound button */
+.title-bar-divider {
+  width: 2px;
+  align-self: stretch;
+  background: black;
+  margin: 0 4px;
+}
+
+/* Title bar buttons: grey on hover (enabled only) */
+@media (hover: hover) {
+  .window-navigation button:not(:disabled):hover {
+    background: #d4d4d4;
+  }
+}
+
+.window-navigation button:not(:disabled):focus-visible {
+  background: #d4d4d4;
+}
+
+/* Real pressed state while the finger/mouse is down */
+.window-navigation button:not(:disabled):active {
+  background: #d4d4d4;
+  border-style: inset;
+}

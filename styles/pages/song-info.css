@@ -1,0 +1,63 @@
+/* Song info pages: description + credits */
+
+/* ---------- Song info ---------- */
+.song-info {
+  width: min(510px, calc(100vw - 120px));
+}
+
+.song-info .row {
+  align-items: stretch;   /* both columns full height, so the divider spans it */
+  gap: 28px;
+}
+
+.song-info-description {
+  flex: 1 1 auto;
+}
+
+.song-info-description p {
+  margin-top: 12px;
+  line-height: 1.45;
+}
+
+.song-info-credits {
+  flex: 0 0 190px;
+  padding-left: 20px;
+  border-left: 1px solid white;
+}
+
+.credits-group {
+  margin-top: 14px;
+}
+
+.credits-heading {
+  font-size: 0.7em;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #808080;
+  border-bottom: 1px solid #333;
+  padding-bottom: 3px;
+  margin-bottom: 6px;
+}
+
+.credits-group dt {
+  font-size: 0.75em;
+  color: #808080;
+  margin-top: 12px;     /* space between credits */
+  margin-bottom: 3px;   /* small gap to its name */
+}
+
+.credits-group dt:first-child {
+  margin-top: 8px;
+}
+
+.credits-group dd {
+  font-size: 0.9em;
+}
+
+/* Stack on narrow screens */
+@media (max-width: 520px) {
+  .song-info { width: auto; }
+  .song-info .row { flex-direction: column; }
+  .song-info-credits { flex-basis: auto; width: 100%; border-left: 0; padding-left: 0;
+                       border-top: 1px solid white; padding-top: 10px; margin-left: 0; }
+}

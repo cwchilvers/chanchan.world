@@ -1,0 +1,91 @@
+// Page switching: which view is showing, the title bar, Back/Home state,
+// and the window close/open animation between views.
+
+// ---------- Views ----------
+var win = document.querySelector(".window");
+var titleEl = document.querySelector(".window-title");
+var backBtn = document.querySelector(".button-back");
+var homeBtn = document.querySelector(".button-home");
+
+// Fixed pages. Song, song info and lyrics pages come from songs.js.
+var VIEWS = Object.assign({
+    welcome:      { title: "Welcome!" },
+    home:         { title: "Home",   parent: "welcome" },
+    music:        { title: "Music",  parent: "home" },
+    misc:         { title: "misc",   parent: "home" },
+    email:        { title: "e-mail", parent: "home" },
+    "email-sent": { title: "e-mail", parent: "home" }
+}, window.SONG_VIEWS);
+
+var current = null;
+var navCount = 0; // in-site navigations, so Back never leaves the site
+var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var busy = false;
+
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+function show(view) {
+    Object.keys(VIEWS).forEach(function (v) {
+        document.getElementById(v).hidden = (v !== view);
+    });
+    titleEl.textContent = VIEWS[view].title;
+    // Long views (lyrics) scroll inside a window capped to the screen height
+    win.classList.toggle("is-scroll", !!VIEWS[view].scroll);
+    win.querySelector(".content").scrollTop = 0;
+    backBtn.disabled = (view === "welcome");
+    homeBtn.disabled = (view === "welcome" || view === "home");
+    current = view;
+}
+
+async function switchTo(view) {
+    if (!VIEWS[view] || view === current || busy) return;
+    busy = true;
+    if (!reduceMotion && current) {
+        win.classList.add("is-closing");
+        await wait(220);               // matches window-close duration
+    }
+    show(view);
+    win.classList.remove("is-closing"); // re-triggers window-open animation
+    busy = false;
+
+    // If the URL changed during the animation (fast clicks or browser
+    // back/forward), catch up to it
+    var wanted = viewFromUrl();
+    if (wanted !== current) switchTo(wanted);
+}
+
+function viewFromUrl() {
+    var v = location.hash.slice(1);
+    return VIEWS[v] ? v : "welcome";
+}
+
+// ---------- History ----------
+// Each in-site step is a history entry numbered 0, 1, 2...
+// so browser back/forward can tell which way it went and play a sound.
+var historyIndex = 0;
+
+function go(view) {
+    if (view === current) return;
+    navCount++;
+    historyIndex++;
+    var url = view === "welcome" ? location.pathname + location.search : "#" + view;
+    history.pushState({ index: historyIndex }, "", url);
+    switchTo(view);
+}
+
+// Browser back/forward (and hand-edited URLs)
+window.addEventListener("popstate", function (e) {
+    var index = e.state && typeof e.state.index === "number" ? e.state.index : null;
+    var view = viewFromUrl();
+
+    if (index !== null && view !== current) {
+        if (index < historyIndex) playSfx(view === "home" ? "home" : "back");
+        else if (index > historyIndex) playSfx("forward");
+    }
+    if (index !== null) historyIndex = index;
+    else history.replaceState({ index: ++historyIndex }, "", location.href); // typed-in URL
+    switchTo(view);
+});
+
+// Number the entry the visitor landed on
+history.replaceState({ index: 0 }, "", location.href);

@@ -1,0 +1,60 @@
+/* Navigation lists (Home navigation, Music list): continuous line + hover bar */
+
+.nav-list {
+  margin-top: 10px;
+  border-right: 1px solid white;   /* continuous line (right-aligned lists) */
+}
+
+.nav-list li + li {
+  margin-top: 4px;
+}
+
+/* Navigation links: hover bar grows out of the list's line */
+.nav-list a {
+  display: inline-block;
+  padding-right: 5px;              /* gap between text and line */
+  box-shadow: none;
+  transition: padding-right 150ms ease, box-shadow 150ms ease;
+}
+
+@media (hover: hover) {
+  .nav-list a:hover {
+    padding-right: 11px;
+    box-shadow: inset -5px 0 0 white;   /* + the 1px line = 6px bar */
+  }
+}
+
+.nav-list a:focus-visible {
+  padding-right: 11px;
+  box-shadow: inset -5px 0 0 white;   /* + the 1px line = 6px bar */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-list a { transition: none; }
+}
+
+/* Lists in the left column: line on the left */
+.column-left .nav-list {
+  border-right: 0;
+  border-left: 1px solid white;
+}
+
+.column-left .nav-list a {
+  padding-right: 0;
+  padding-left: 5px;
+  transition: padding-left 150ms ease, box-shadow 150ms ease;
+}
+
+@media (hover: hover) {
+  .column-left .nav-list a:hover {
+    padding-right: 0;
+    padding-left: 11px;
+    box-shadow: inset 5px 0 0 white;
+  }
+}
+
+.column-left .nav-list a:focus-visible {
+  padding-right: 0;
+  padding-left: 11px;
+  box-shadow: inset 5px 0 0 white;
+}
