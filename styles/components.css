@@ -401,7 +401,7 @@ input, textarea, .email-form button {
 }
 
 #music {
-  min-width: 300px;
+  min-width: 310px;
 }
 
 /* Enter: invert + underline on hover */
@@ -530,8 +530,9 @@ input, textarea, .email-form button {
   flex-shrink: 0;
 }
 
-/* Wave: each link nudges left in turn */
+/* Wave: each link nudges left in turn (right on phones) */
 .song-links li {
+  --wave: -6px;
   animation: waveCycle 6s ease-in-out infinite;
   animation-delay: calc(var(--i) * 0.15s);
   will-change: transform;
@@ -546,7 +547,7 @@ input, textarea, .email-form button {
 
 @keyframes waveCycle {
   0%   { transform: translateX(0); }
-  5%   { transform: translateX(-6px); }
+  5%   { transform: translateX(var(--wave)); }
   10%  { transform: translateX(0); }
   100% { transform: translateX(0); }
 }
@@ -558,7 +559,7 @@ input, textarea, .email-form button {
 /* Unreleased songs: replaces the streaming links */
 .song-status {
   margin-top: 12px;
-  color: #6b6b6b;
+  color: #808080;
   letter-spacing: 0.05em;
 }
 
@@ -587,7 +588,7 @@ input, textarea, .email-form button {
   margin-top: 5px;
   text-align: left;
   font-size: 0.8em;
-  color: #6b6b6b;
+  color: #808080;
 }
 
 /* Each item turns white on hover */
@@ -660,7 +661,7 @@ input, textarea, .email-form button {
   font-size: 0.7em;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #6b6b6b;
+  color: #808080;
   border-bottom: 1px solid #333;
   padding-bottom: 3px;
   margin-bottom: 6px;
@@ -668,7 +669,7 @@ input, textarea, .email-form button {
 
 .credits-group dt {
   font-size: 0.75em;
-  color: #6b6b6b;
+  color: #808080;
   margin-top: 12px;     /* space between credits */
   margin-bottom: 3px;   /* small gap to its name */
 }
@@ -685,7 +686,15 @@ input, textarea, .email-form button {
 @media (max-width: 520px) {
   .song .row { flex-direction: column; }
   .song .column-right { margin-left: 0; text-align: center; }
-  .song-links { align-items: center; }
+  /* Links: icon first, left-aligned column, centered under the cover */
+  .song-links {
+    align-items: flex-start;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .song-links a { flex-direction: row-reverse; }
+  .song-links li { --wave: 6px; }
   .song-meta { justify-content: center; }
   .song-info { width: auto; }
   .song-info .row { flex-direction: column; }
