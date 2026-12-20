@@ -338,13 +338,23 @@ input, textarea, .email-form button {
 }
 
 /* Text link hover */
-.content a:hover,
+@media (hover: hover) {
+  .content a:hover {
+    text-decoration: underline;
+  }
+}
+
 .content a:focus-visible {
   text-decoration: underline;
 }
 
 /* Icon-only links: no underline */
-.links a:hover,
+@media (hover: hover) {
+  .links a:hover {
+    text-decoration: none;
+  }
+}
+
 .links a:focus-visible {
   text-decoration: none;
 }
@@ -372,7 +382,14 @@ input, textarea, .email-form button {
 }
 
 /* More links trigger: invert on hover */
-.accordion-trigger:hover,
+@media (hover: hover) {
+  .accordion-trigger:hover {
+    background: white;
+    color: black;
+    text-decoration: none;
+  }
+}
+
 .accordion-trigger:focus-visible {
   background: white;
   color: black;
@@ -388,16 +405,33 @@ input, textarea, .email-form button {
 }
 
 /* Enter: invert + underline on hover */
-.button-enter:hover,
+@media (hover: hover) {
+  .button-enter:hover {
+    background: white;
+    color: black;
+  }
+}
+
 .button-enter:focus-visible {
   background: white;
   color: black;
 }
 
 /* Title bar buttons: grey on hover (enabled only) */
-.window-navigation button:not(:disabled):hover,
+@media (hover: hover) {
+  .window-navigation button:not(:disabled):hover {
+    background: #d4d4d4;
+  }
+}
+
 .window-navigation button:not(:disabled):focus-visible {
   background: #d4d4d4;
+}
+
+/* Real pressed state while the finger/mouse is down */
+.window-navigation button:not(:disabled):active {
+  background: #d4d4d4;
+  border-style: inset;
 }
 
 .nav-list {
@@ -417,7 +451,13 @@ input, textarea, .email-form button {
   transition: padding-right 150ms ease, box-shadow 150ms ease;
 }
 
-.nav-list a:hover,
+@media (hover: hover) {
+  .nav-list a:hover {
+    padding-right: 11px;
+    box-shadow: inset -5px 0 0 white;   /* + the 1px line = 6px bar */
+  }
+}
+
 .nav-list a:focus-visible {
   padding-right: 11px;
   box-shadow: inset -5px 0 0 white;   /* + the 1px line = 6px bar */
@@ -443,7 +483,14 @@ input, textarea, .email-form button {
   transition: padding-left 150ms ease, box-shadow 150ms ease;
 }
 
-.column-left .nav-list a:hover,
+@media (hover: hover) {
+  .column-left .nav-list a:hover {
+    padding-right: 0;
+    padding-left: 11px;
+    box-shadow: inset 5px 0 0 white;
+  }
+}
+
 .column-left .nav-list a:focus-visible {
   padding-right: 0;
   padding-left: 11px;
@@ -544,7 +591,12 @@ input, textarea, .email-form button {
 }
 
 /* Each item turns white on hover */
-.song-meta > *:hover,
+@media (hover: hover) {
+  .song-meta > *:hover {
+    color: white;
+  }
+}
+
 .song-meta > *:focus-visible {
   color: white;
 }
@@ -560,7 +612,12 @@ input, textarea, .email-form button {
   text-decoration: underline;
 }
 
-.song-meta a:hover .song-meta-link,
+@media (hover: hover) {
+  .song-meta a:hover .song-meta-link {
+    text-decoration: none;
+  }
+}
+
 .song-meta a:focus-visible .song-meta-link {
   text-decoration: none;
 }
