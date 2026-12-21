@@ -3,3 +3,7 @@
 #music {
   min-width: 310px;
 }
+
+.music-row {
+  justify-content: space-between;
+}
