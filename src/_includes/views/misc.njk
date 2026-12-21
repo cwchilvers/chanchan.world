@@ -1,70 +1,37 @@
-/* ---------- Misc ---------- */
-#misc {
-  width: min(520px, calc(100vw - 104px));
-}
-
-.misc-row {
-  align-items: stretch;
-  gap: 28px;
-}
-
-.misc-collabs {
-  flex: 1 1 auto;
-}
-
-.misc-sheets {
-  flex: 0 0 170px;
-  padding-left: 20px;
-  border-left: 1px solid white;
-}
-
-.misc-list {
-  margin-top: 10px;
-}
-
-.misc-list li + li {
-  margin-top: 12px;
-}
-
-.misc-artist {
-  color: #c2c2c2
-}
-
-.misc-role {
-  display: block;
-  font-size: 0.75em;
-  color: #6b6b6b;
-  margin-top: 3px;
-}
-
-/* Sheet music: ➤ on the right of each piece (outside edge) */
-.misc-sheets .misc-list li {
-  display: flex;
-  justify-content: flex-end;
-  align-items: baseline;
-  gap: 8px;
-}
-
-.misc-sheets .misc-list li::after {
-  content: "\27A4";   /* ➤ */
-  flex-shrink: 0;
-}
-
-@media (max-width: 520px) {
-  #misc { width: calc(100vw - 48px); }
-  .misc-row { flex-direction: column; gap: 0; }
-  .misc-sheets {
-    flex-basis: auto;
-    margin-left: 0;
-    text-align: left;
-    border-left: 0;
-    padding-left: 0;
-    border-top: 1px solid white;
-    margin-top: 16px;
-    padding-top: 10px;
-  }
-
-  /* Left-aligned on phones, so the bullet moves to the left edge */
-  .misc-sheets .misc-list li { justify-content: flex-start; }
-  .misc-sheets .misc-list li::after { order: -1; }
-}
+			<!-- misc -->
+			<div id="misc" hidden>
+				<div class="row misc-row">
+					<div class="column-left misc-collabs">
+						<h2 class="section-title">Collabs</h2>
+						<ul class="misc-list">
+							<li>
+								<a href="https://www.youtube.com/watch?v=MVT4nBkmnPs"><span class="misc-artist">Natasha Terrell</span> - His Guitar</a>
+								<span class="misc-role">Producer, Mix</span>
+							</li>
+							<li>
+								<a href="https://youtu.be/Q9RJJ0GBKnI?si=jFQps9_b9yeuJmYo"><span class="misc-artist">Atara Ara</span> - Talk to Me</a>
+								<span class="misc-role">Producer, Co-Writer, Mix</span>
+							</li>
+							<li>
+								<a href="https://youtu.be/xQe-jyEipfg?si=QxImv7CvOcDIcsf9"><span class="misc-artist">Atara Ara</span> - 3AM</a>
+								<span class="misc-role">Producer, Co-Writer, Mix</span>
+							</li>
+							<li>
+								<a href="https://youtu.be/CVDV3Hp76xU?si=tgRU2zMbBTlTByVf"><span class="misc-artist">Atara Ara</span> - Everything's Okay</a>
+								<span class="misc-role">Producer, Co-Writer, Mix</span>
+							</li>
+							<li>
+								<a href="https://youtu.be/gqUyy9zzMmM?si=u7qzEyZBQ0mzZwy9"><span class="misc-artist">Atara Ara</span> - Ocean Skies</a>
+								<span class="misc-role">Producer, Mix</span>
+							</li>
+						</ul>
+					</div>
+					<div class="column-right misc-sheets">
+						<h2 class="section-title">Sheet Music</h2>
+						<ul class="misc-list">
+							<li><a href="https://musescore.com/user/7720716/scores/5403006">Battle Against a Weird Opponent</a></li>
+							<li><a href="https://musescore.com/meesteryumyum/scores/5381968">Pollyanna</a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
