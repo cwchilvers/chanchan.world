@@ -4,23 +4,23 @@
 
   To add a song:
     1. Copy one entry and change its fields.
-    2. Put the cover in images/covers/.
-    3. Add data/lyrics/<slug>.js and a <script> line for it in index.html.
+    2. Put the cover in src/images/covers/.
+    3. Add src/lyrics/<slug>.txt (optional; no file = no lyrics page).
 
   Fields
     slug       used in the URL: chanchan.world/#<slug>
     title      as shown on the site
-    cover      file name in images/covers/
+    cover      file name in src/images/covers/
     released   { date: "YYYY-MM-DD", label: "as shown" }, or null for TBA
     links      streaming links; leave empty [] to show "coming soon"
-               icon = file name in images/icons/ without .svg
+               icon = file name in src/images/icons/ without .svg
     about      song info description, one string per paragraph
     credits    groups shown in order; each item is a role and its names
                (\u00a0 is a no-break space, keeping a name on one line)
     lyricsNote optional small note under the lyrics title
 */
 
-window.SONGS = [
+export default [
 	{
 		slug: "where-im-meant-to-be",
 		title: "Where I'm Meant to Be",

@@ -1,0 +1,27 @@
+			<!-- song info: {{ song.title }} -->
+			<div id="{{ song.slug }}-info" class="song-info" hidden>
+				<div class="row">
+					<div class="column-left song-info-description">
+						<h2 class="section-title">{{ song.title }}</h2>
+						{%- for paragraph in song.about %}
+						<p>{{ paragraph }}</p>
+						{%- endfor %}
+					</div>
+					<div class="column-right song-info-credits">
+						<h2 class="section-title">Credits</h2>
+						{%- for group in song.credits %}
+						<div class="credits-group">
+							<h3 class="credits-heading">{{ group.group }}</h3>
+							<dl>
+								{%- for item in group.items %}
+								<dt>{{ item.role }}</dt>
+								{%- for name in item.names %}
+								<dd>{{ name }}</dd>
+								{%- endfor %}
+								{%- endfor %}
+							</dl>
+						</div>
+						{%- endfor %}
+					</div>
+				</div>
+			</div>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<title>cнan.cнan | Official Website</title>
+	<meta name="description" content="Official website for chan.chan (aka cнan.cнan) — Songwriter, producer, and audio engineer. Listen to releases, find links to Spotify, Apple Music, YouTube, Bandcamp, and more."/>
+	<meta name="robots" content="index,follow" />
+	<meta name="theme-color" content="#000000">
+
+	<link rel="icon" href="images/favicon.ico" sizes="any">
+	<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@graph": [
+			{
+				"@type": "Person",
+				"name": "cнan.cнan",
+				"alternateName": [
+					"chan.chan",
+					"chan chan",
+					"chanchan",
+					"Chandler Chilvers"
+				],
+				"url": "https://chanchan.world",
+				"sameAs": [
+					"https://open.spotify.com/artist/7kiuRYqhhQ9uzmbj5DdvnX?si=ymqdBRXcTS-7Nnq6hfHTCQ",
+					"https://chanchan-official.bandcamp.com/",
+					"https://www.instagram.com/chan.chan_official/",
+					"https://music.youtube.com/channel/UCRoDVnDPvYOejCMXvYPT9Og",
+					"https://music.apple.com/us/artist/chan-chan/1854172151"
+				],
+				"jobTitle": "Songwriter, producer, audio engineer",
+				"genre": [
+					"Progressive Pop",
+					"Prog Pop",
+					"Art Pop",
+					"Hyperpop",
+					"Alternative Pop",
+					"Alt Pop",
+					"Pop",
+					"Electronic",
+					"Rock",
+					"Pop Rock",
+					"Vocaloid",
+					"Synth V",
+					"Hard Rock",
+					"Alt Rock",
+					"Experimental Pop",
+					"Prog Rock",
+					"Progressive Rock"
+				]
+			},
+			{
+				"@type": "WebSite",
+				"name": "cнan.cнan | Official Website",
+				"alternateName": [
+					"chanchan.world",
+					"chan.chan.world",
+					"chan.chan official",
+					"chan chan official",
+					"chanchan official",
+					"chan.chan world",
+					"chan chan world",
+					"chanchanworld",
+					"chan chan website",
+					"chan.chan website",
+					"chanchan website",
+					"chan.chan music",
+					"chan chan music",
+					"chanchan music"
+				],
+				"url": "https://chanchan.world",
+				"publisher": {
+					"@type": "Organization",
+					"logo": {
+						"@type": "ImageObject",
+						"url": "https://chanchan.world/favicon.ico"
+					}
+				}
+			}
+		]
+	}
+	</script>
+
+	<!-- Styles: base, then shared components, then page-specific -->
+	<link rel="stylesheet" href="styles/base/reset.css">
+	<link rel="stylesheet" href="styles/base/variables.css">
+	<link rel="stylesheet" href="styles/base/globals.css">
+	<link rel="stylesheet" href="styles/base/layout.css">
+	<link rel="stylesheet" href="styles/components/window.css">
+	<link rel="stylesheet" href="styles/components/common.css">
+	<link rel="stylesheet" href="styles/components/nav-list.css">
+	<link rel="stylesheet" href="styles/components/accordion.css">
+	<link rel="stylesheet" href="styles/pages/welcome.css">
+	<link rel="stylesheet" href="styles/pages/home.css">
+	<link rel="stylesheet" href="styles/pages/music.css">
+	<link rel="stylesheet" href="styles/pages/song.css">
+	<link rel="stylesheet" href="styles/pages/song-info.css">
+	<link rel="stylesheet" href="styles/pages/lyrics.css">
+	<link rel="stylesheet" href="styles/pages/misc.css">
+	<link rel="stylesheet" href="styles/pages/email.css">
+
+	<!-- Song page titles/Back targets for views.js (from src/_data/songViews.js) -->
+	<script>window.SONG_VIEWS = {{ songViews | dump | safe }};</script>
+
+	<!-- Scripts (order matters: views first, main.js last) -->
+	<script src="scripts/scramble.js" defer></script>
+	<script src="scripts/accordion.js" defer></script>
+	<script src="scripts/stars.js" defer></script>
+	<script src="scripts/views.js" defer></script>
+	<script src="scripts/music.js" defer></script>
+	<script src="scripts/sfx.js" defer></script>
+	<script src="scripts/controls.js" defer></script>
+	<script src="scripts/email.js" defer></script>
+	<script src="scripts/main.js" defer></script>
+</head>
+
+<body>
+    <canvas id="stars"></canvas>
+	<div class="window">
+		<div class="window-title-bar">
+			<span class="window-title">Welcome!</span>
+			<div class="window-navigation">
+				<button class="button-back" aria-label="Back" title="Back" disabled>◀</button>
+				<button class="button-home" disabled>
+					<img src="images/icons/home.svg" style="height: 14px" alt="Home">
+				</button>
+				<span class="title-bar-divider" aria-hidden="true"></span>
+				<button class="button-sound" aria-label="Mute sound" aria-pressed="false">
+					<img src="images/icons/sound-on.svg" style="height: 14px" alt="">
+				</button>
+			</div>
+		</div>
+		<div class="content">
+
+{%- include "views/welcome.njk" %}
+
+{% include "views/home.njk" %}
+
+{% include "views/music.njk" %}
+
+{% include "views/misc.njk" %}
+
+{% include "views/email.njk" %}
+{%- for song in songs %}
+
+{% include "views/song.njk" %}
+
+{% include "views/song-info.njk" %}
+{%- if lyrics[song.slug] %}
+
+{% include "views/lyrics.njk" %}
+{%- endif %}
+{%- endfor %}
+		</div>
+	</div>
+
+
+	<footer class="site-credit">
+		cнan.cнan (Chandler Chilvers) - songwriter, producer, audio engineer.
+	</footer>
+</body>
+</html>

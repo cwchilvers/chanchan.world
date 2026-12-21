@@ -1,9 +1,3 @@
-// Lyrics: connection
-// One line per lyric line; a blank line starts a new verse.
-
-window.LYRICS = window.LYRICS || {};
-
-LYRICS["connection"] = `
 The older I've become
 My patience begins to wear thin
 Compassion, what's the use?
@@ -84,4 +78,3 @@ Come on just say it now
 "I love you"
 "I love this"
 "You've got a love that I just cannot resist"
-`;

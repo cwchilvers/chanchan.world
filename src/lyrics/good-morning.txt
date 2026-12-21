@@ -1,9 +1,3 @@
-// Lyrics: good.morning
-// One line per lyric line; a blank line starts a new verse.
-
-window.LYRICS = window.LYRICS || {};
-
-LYRICS["good-morning"] = `
 Just the morning after
 Nothing felt so off
 
@@ -76,4 +70,3 @@ I cried
 I cried into the sky
 
 Why even call myself a daughter?
-`;

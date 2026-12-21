@@ -1,0 +1,26 @@
+			<!-- email -->
+			<div id="email" hidden>
+				<form class="email-form" action="https://api.web3forms.com/submit" method="POST">
+					<input type="hidden" name="access_key" value="e7e11031-d695-41b8-910f-88a38c58d482">
+					<input type="checkbox" name="botcheck" style="display:none">
+					<input type="hidden" name="subject" value="chanchan.world | New Message">
+
+					<label for="email-name">Name</label>
+					<input type="text" id="email-name" name="name" required>
+
+					<label for="email-address">Email</label>
+					<input type="email" id="email-address" name="email" required>
+
+					<label for="email-message">Message</label>
+					<textarea id="email-message" name="message" required></textarea>
+
+					<button type="submit">Send</button>
+					<p class="email-error" role="alert" hidden></p>
+				</form>
+			</div>
+
+			<!-- email sent -->
+			<div id="email-sent" class="email-sent" hidden>
+				<img src="images/ui/email.gif" alt="">
+				<p>Message sent successfully.</p>
+			</div>

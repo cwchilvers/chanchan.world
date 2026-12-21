@@ -37,6 +37,19 @@
   margin-top: 3px;
 }
 
+/* Sheet music: ➤ on the right of each piece (outside edge) */
+.misc-sheets .misc-list li {
+  display: flex;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.misc-sheets .misc-list li::after {
+  content: "\27A4";   /* ➤ */
+  flex-shrink: 0;
+}
+
 @media (max-width: 520px) {
   #misc { width: calc(100vw - 48px); }
   .misc-row { flex-direction: column; gap: 0; }
@@ -50,4 +63,8 @@
     margin-top: 16px;
     padding-top: 10px;
   }
+
+  /* Left-aligned on phones, so the bullet moves to the left edge */
+  .misc-sheets .misc-list li { justify-content: flex-start; }
+  .misc-sheets .misc-list li::after { order: -1; }
 }

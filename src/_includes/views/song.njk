@@ -1,0 +1,43 @@
+			<!-- song: {{ song.title }} -->
+			<div id="{{ song.slug }}" class="song" hidden>
+				<div class="row">
+					<div class="column-left">
+						<img class="song-cover" src="images/covers/{{ song.cover }}" alt="{{ song.title }} cover art">
+					</div>
+					<div class="column-right">
+						<h2 class="section-title">{{ song.title }}</h2>
+						{%- if song.links.length %}
+						<ul class="song-links">
+							{%- for link in song.links %}
+							<li>
+								<a href="{{ link.url }}">
+									{{ link.name }} <img src="images/icons/{{ link.icon }}.svg" alt="">
+								</a>
+							</li>
+							{%- endfor %}
+						</ul>
+						{%- else %}
+						<p class="song-status">coming soon</p>
+						{%- endif %}
+					</div>
+				</div>
+
+				<div class="song-meta">
+					{%- if song.released %}
+					<span>release date: <time datetime="{{ song.released.date }}">{{ song.released.label }}</time></span>
+					{%- else %}
+					<span>release date: TBA</span>
+					{%- endif %}
+					<a href="#{{ song.slug }}-info">
+						<span class="song-meta-link">song info</span>
+						<svg class="info-icon" viewBox="0 0 16 16" aria-hidden="true">
+							<circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+							<rect x="7.25" y="7" width="1.5" height="5" fill="currentColor"/>
+							<circle cx="8" cy="4.75" r="1" fill="currentColor"/>
+						</svg>
+					</a>
+					{%- if lyrics[song.slug] %}
+					<a href="#{{ song.slug }}-lyrics"><span class="song-meta-link">lyrics</span></a>
+					{%- endif %}
+				</div>
+			</div>

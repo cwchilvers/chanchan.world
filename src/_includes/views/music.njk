@@ -1,0 +1,17 @@
+			<!-- music -->
+			<div id="music" hidden>
+				<div class="row">
+					<div class="column-left">
+						<h2 class="section-title">Music</h2>
+						<ul class="nav-list">
+							{%- for song in songs %}
+							<li><a href="#{{ song.slug }}">{{ song.title }}</a></li>
+							{%- endfor %}
+						</ul>
+					</div>
+
+					<div class="column-right">
+						<img src="images/ui/m4ra-manga.png" style="height: 150px; border: 1px solid white">
+					</div>
+				</div>
+			</div>

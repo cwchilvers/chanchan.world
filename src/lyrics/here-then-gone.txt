@@ -1,9 +1,3 @@
-// Lyrics: here::then::gone
-// One line per lyric line; a blank line starts a new verse.
-
-window.LYRICS = window.LYRICS || {};
-
-LYRICS["here-then-gone"] = `
 Friends come, and friends go
 Bonds like tides that ebb and flow
 Some hold fast
@@ -47,4 +41,3 @@ Oo —
 Oh, oh —
 
 And it's all my fault
-`;

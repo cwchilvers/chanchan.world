@@ -1,9 +1,3 @@
-// Lyrics: 2:steps
-// One line per lyric line; a blank line starts a new verse.
-
-window.LYRICS = window.LYRICS || {};
-
-LYRICS["2-steps"] = `
 Wake up, the day slips by
 Another day slips through my hands
 Oh, why can't life just slow down?
@@ -49,4 +43,3 @@ The greatest glory in living
 Lies not in never falling,
 But in rising
 Every time we fall
-`;

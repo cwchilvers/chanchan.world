@@ -1,9 +1,3 @@
-// Lyrics: Where I'm Meant to Be
-// One line per lyric line; a blank line starts a new verse.
-
-window.LYRICS = window.LYRICS || {};
-
-LYRICS["where-im-meant-to-be"] = `
 Dying to be the same
 As I was before I met you
 Don't wanna sleep away
@@ -54,4 +48,3 @@ Dying to be the same
 As I was before I met you
 I won't sleep away
 The moments that I run to
-`;

@@ -1,0 +1,15 @@
+			<!-- lyrics: {{ song.title }} -->
+			<div id="{{ song.slug }}-lyrics" class="lyrics-view" hidden>
+				<h2 class="section-title">{{ song.title }}</h2>
+				{%- if song.lyricsNote %}
+				<p class="lyrics-note">{{ song.lyricsNote }}</p>
+				{%- endif %}
+				<section class="lyrics-text">
+					{%- for verse in lyrics[song.slug] %}
+					<div class="verse">
+						<p>{% for line in verse %}{% if not loop.first %}<br>
+						{% endif %}{{ line }}{% endfor %}</p>
+					</div>
+					{%- endfor %}
+				</section>
+			</div>

@@ -1,9 +1,3 @@
-// Lyrics: worth
-// One line per lyric line; a blank line starts a new verse.
-
-window.LYRICS = window.LYRICS || {};
-
-LYRICS["worth"] = `
 For so long
 I've walked this earth
 Walked so long
@@ -70,4 +64,3 @@ No more
 No more
 No more
 No more
-`;

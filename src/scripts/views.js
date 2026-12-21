@@ -7,7 +7,8 @@ var titleEl = document.querySelector(".window-title");
 var backBtn = document.querySelector(".button-back");
 var homeBtn = document.querySelector(".button-home");
 
-// Fixed pages. Song, song info and lyrics pages come from songs.js.
+// Fixed pages. Song, song info and lyrics pages come from
+// window.SONG_VIEWS (built from src/_data/ by Eleventy, see index.njk).
 var VIEWS = Object.assign({
     welcome:      { title: "Welcome!" },
     home:         { title: "Home",   parent: "welcome" },
@@ -32,6 +33,12 @@ function show(view) {
     // Long views (lyrics) scroll inside a window capped to the screen height
     win.classList.toggle("is-scroll", !!VIEWS[view].scroll);
     win.querySelector(".content").scrollTop = 0;
+    // Views are real HTML, so the browser may jump to the #id in the URL
+    // a moment later; undo that jump
+    requestAnimationFrame(function () {
+        win.querySelector(".content").scrollTop = 0;
+        window.scrollTo(0, 0);
+    });
     backBtn.disabled = (view === "welcome");
     homeBtn.disabled = (view === "welcome" || view === "home");
     current = view;
