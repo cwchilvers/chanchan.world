@@ -1,9 +1,30 @@
 /* Music list page */
 
 #music {
-  min-width: 310px;
+  min-width: 320px;
 }
 
 .music-row {
   justify-content: space-between;
+}
+
+/* Picture beside the list (was an inline style, moved here so phones can resize it) */
+.music-art {
+  display: block;
+  height: 150px;
+  border: 1px solid white;
+}
+
+/* Phones: list on top, picture below it on the right */
+@media (max-width: 520px) {
+  .music-row {
+    flex-direction: column;
+  }
+
+  .music-art {
+    width: 220px;
+    height: auto;
+    margin-top: 12px;
+    margin-left: auto;
+  }
 }
