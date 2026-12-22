@@ -15,16 +15,19 @@
   border: 1px solid white;
 }
 
-/* Phones: list on top, picture below it on the right */
+/* Phones: keep two columns, slightly smaller text and picture */
 @media (max-width: 520px) {
   .releases-row {
-    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .releases-row .nav-list {
+    font-size: 0.9em;
   }
 
   .releases-art {
-    width: 220px;
+    width: min(130px, 34vw);
     height: auto;
-    margin-top: 12px;
-    margin-left: auto;
   }
 }
