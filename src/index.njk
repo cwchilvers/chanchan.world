@@ -103,6 +103,7 @@
 	<link rel="stylesheet" href="styles/pages/lyrics.css">
 	<link rel="stylesheet" href="styles/pages/collabs.css">
 	<link rel="stylesheet" href="styles/pages/misc.css">
+	<link rel="stylesheet" href="styles/pages/shop.css">
 	<link rel="stylesheet" href="styles/pages/email.css">
 
 	<!-- Song page titles/Back targets for views.js (from src/_data/songViews.js) -->
@@ -147,6 +148,8 @@
 {% include "views/collabs.njk" %}
 
 {% include "views/misc.njk" %}
+
+{% include "views/shop.njk" %}
 
 {% include "views/email.njk" %}
 {%- for song in songs | rejectattr("hidden") %}

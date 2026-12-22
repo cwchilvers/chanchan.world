@@ -1,4 +1,8 @@
 // Eleventy config: builds src/ into _site/ (what Cloudflare Pages deploys)
+// Load a local .env file (if there is one) so `npm run serve` gets the
+// Fourthwall token. On Cloudflare the variable comes from project settings.
+try { process.loadEnvFile(); } catch {}
+
 export default function (eleventyConfig) {
     // Files copied to the site as-is
     eleventyConfig.addPassthroughCopy("src/images");

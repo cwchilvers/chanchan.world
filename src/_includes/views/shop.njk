@@ -1,0 +1,24 @@
+			<!-- shop (products from src/_data/shop.js) -->
+			<div id="shop" hidden>
+				{%- if shop.products.length %}
+				<ul class="shop-list">
+					{%- for product in shop.products %}
+					<li class="shop-item">
+						<a class="shop-image" href="{{ product.url }}">
+							{%- if product.image %}
+							<img src="{{ product.image }}" alt="{{ product.name }}" loading="lazy">
+							{%- endif %}
+						</a>
+						<div class="shop-info">
+							<span class="shop-name">{{ product.name }}</span>
+							<span class="shop-price">{{ "sold out" if product.soldOut else product.price }}</span>
+							<a class="shop-buy" href="{{ product.url }}">buy ➤</a>
+						</div>
+					</li>
+					{%- endfor %}
+				</ul>
+				{%- else %}
+				<p class="shop-empty">merch lives on fourthwall.</p>
+				{%- endif %}
+				<a class="shop-all" href="{{ shop.url }}">full shop ➤</a>
+			</div>
