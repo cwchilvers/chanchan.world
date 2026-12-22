@@ -1,0 +1,28 @@
+/* ---------- Collabs ---------- */
+#collabs {
+  width: min(420px, calc(100vw - 104px));
+  text-align: left;
+}
+
+.collabs-list {
+  margin-top: 10px;
+}
+
+.collabs-list li + li {
+  margin-top: 12px;
+}
+
+.collab-artist {
+  color: #c2c2c2;
+}
+
+.collab-role {
+  display: block;
+  font-size: 0.75em;
+  color: #6b6b6b;
+  margin-top: 3px;
+}
+
+@media (max-width: 520px) {
+  #collabs { width: calc(100vw - 48px); }
+}

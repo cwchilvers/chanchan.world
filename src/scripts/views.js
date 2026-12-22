@@ -12,8 +12,9 @@ var homeBtn = document.querySelector(".button-home");
 var VIEWS = Object.assign({
     welcome:      { title: "Welcome!" },
     home:         { title: "Home",   parent: "welcome" },
-    music:        { title: "Music",  parent: "home" },
-    misc:         { title: "misc",   parent: "home" },
+    releases:     { title: "Releases", parent: "home" },
+    collabs:      { title: "Collabs",  parent: "home" },
+    misc:         { title: "misc",     parent: "home" },
     email:        { title: "e-mail", parent: "home" },
     "email-sent": { title: "e-mail", parent: "home" }
 }, window.SONG_VIEWS);
@@ -61,8 +62,15 @@ async function switchTo(view) {
     if (wanted !== current) switchTo(wanted);
 }
 
+// Old page names that now live elsewhere (keeps shared links working)
+var ALIASES = { music: "releases" };
+
 function viewFromUrl() {
     var v = location.hash.slice(1);
+    if (ALIASES[v]) {
+        v = ALIASES[v];
+        history.replaceState(history.state, "", "#" + v);
+    }
     return VIEWS[v] ? v : "welcome";
 }
 

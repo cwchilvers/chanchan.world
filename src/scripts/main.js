@@ -1,6 +1,5 @@
 // ---------- Initial view ----------
-var start = location.hash.slice(1);
-show(VIEWS[start] ? start : "welcome");
+show(viewFromUrl());
 
 // The pages are real HTML now, so on a direct visit (e.g. /#worth-lyrics)
 // the browser jumps to that element. Undo the jump; views.js handles display.

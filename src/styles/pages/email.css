@@ -5,11 +5,8 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  max-width: 400px;
-  width: 100%;
-  margin: 0 auto;
-  border: 1px solid var(--brand);
-  padding: 20px;
+  margin: -10px;            /* fill the window's content area edge to edge */
+  padding: 20px 30px 30px;
   background-image: url('../../images/ui/world.gif');
   background-color: rgba(0, 0, 0, 0.7);
   background-blend-mode: multiply;

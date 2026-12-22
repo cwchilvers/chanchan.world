@@ -1,21 +1,11 @@
 /* ---------- Misc ---------- */
 #misc {
-  width: min(520px, calc(100vw - 104px));
+  width: min(360px, calc(100vw - 104px));
+  text-align: left;
 }
 
-.misc-row {
-  align-items: stretch;
-  gap: 28px;
-}
-
-.misc-collabs {
-  flex: 1 1 auto;
-}
-
-.misc-sheets {
-  flex: 0 0 170px;
-  padding-left: 20px;
-  border-left: 1px solid white;
+.misc-section + .misc-section {
+  margin-top: 20px;
 }
 
 .misc-list {
@@ -26,45 +16,18 @@
   margin-top: 12px;
 }
 
-.misc-artist {
-  color: #c2c2c2
-}
-
-.misc-role {
-  display: block;
-  font-size: 0.75em;
-  color: #6b6b6b;
-  margin-top: 3px;
-}
-
-/* Sheet music: ➤ on the right of each piece (outside edge) */
-.misc-sheets .misc-list li {
+/* Sheet music bullets */
+.misc-list li {
   display: flex;
-  justify-content: flex-end;
   align-items: baseline;
   gap: 8px;
 }
 
-.misc-sheets .misc-list li::after {
+.misc-list li::before {
   content: "\27A4";   /* ➤ */
   flex-shrink: 0;
 }
 
 @media (max-width: 520px) {
   #misc { width: calc(100vw - 48px); }
-  .misc-row { flex-direction: column; gap: 0; }
-  .misc-sheets {
-    flex-basis: auto;
-    margin-left: 0;
-    text-align: left;
-    border-left: 0;
-    padding-left: 0;
-    border-top: 1px solid white;
-    margin-top: 16px;
-    padding-top: 10px;
-  }
-
-  /* Left-aligned on phones, so the bullet moves to the left edge */
-  .misc-sheets .misc-list li { justify-content: flex-start; }
-  .misc-sheets .misc-list li::after { order: -1; }
 }

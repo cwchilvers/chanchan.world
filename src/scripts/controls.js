@@ -15,7 +15,7 @@ homeBtn.addEventListener("click", function () {
     go("home");
 });
 
-// Back goes to the view's parent (music -> home, home -> welcome)
+// Back goes to the view's parent (releases -> home, home -> welcome)
 backBtn.addEventListener("click", function () {
     var parent = VIEWS[current] && VIEWS[current].parent;
     if (!parent) return;

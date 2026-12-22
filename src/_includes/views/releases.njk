@@ -1,0 +1,17 @@
+			<!-- releases -->
+			<div id="releases" hidden>
+				<div class="row releases-row">
+					<div class="column-left">
+						<h2 class="section-title">Releases</h2>
+						<ul class="nav-list">
+							{%- for song in songs | rejectattr("hidden") %}
+							<li><a href="#{{ song.slug }}">{{ song.title }}</a></li>
+							{%- endfor %}
+						</ul>
+					</div>
+
+					<div class="column-right">
+						<img class="releases-art" src="images/ui/m4ra-manga.jpg" alt="">
+					</div>
+				</div>
+			</div>

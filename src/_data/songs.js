@@ -1,25 +1,3 @@
-/*
-  Song catalog. The site builds each song's page, song info page and
-  lyrics page from this list, and the Music list follows this order.
-
-  To add a song:
-    1. Copy one entry and change its fields.
-    2. Put the cover in src/images/covers/.
-    3. Add src/lyrics/<slug>.txt (optional; no file = no lyrics page).
-
-  Fields
-    slug       used in the URL: chanchan.world/#<slug>
-    title      as shown on the site
-    cover      file name in src/images/covers/
-    released   { date: "YYYY-MM-DD", label: "as shown" }, or null for TBA
-    links      streaming links; leave empty [] to show "coming soon"
-               icon = file name in src/images/icons/ without .svg
-    about      song info description, one string per paragraph
-    credits    groups shown in order; each item is a role and its names
-               (\u00a0 is a no-break space, keeping a name on one line)
-    lyricsNote optional small note under the lyrics title
-*/
-
 export default [
 	{
 		slug: "where-im-meant-to-be",
@@ -41,8 +19,7 @@ export default [
 				group: "Production",
 				items: [
 					{ role: "Producer", names: ["Chandler Chilvers"] },
-					{ role: "Mixing Engineer", names: ["Chandler Chilvers"] },
-					{ role: "Mastering Engineer", names: ["Michael White"] },
+					{ role: "Mix & Master", names: ["Chandler Chilvers"] },
 					{ role: "Recording Engineer (Vocals)", names: ["Takazo Hall"] }
 				]
 			},
@@ -58,7 +35,7 @@ export default [
 				items: [
 					{ role: "Violin", names: ["David Anderson"] },
 					{ role: "Flugelhorn", names: ["Takazo Hall"] },
-					{ role: "Bass", names: ["Tyler Fraiser"] },
+					{ role: "Bass", names: ["Tyler Fraser"] },
 					{ role: "Guitar (Lead)", names: ["Ty Merritt"] },
 					{ role: "Guitar (Additional)", names: ["Caiden Craig"] },
 					{ role: "Drums", names: ["Eli Furie"] },
@@ -67,6 +44,79 @@ export default [
 			}
 		],
 		lyricsNote: "* Lyrics in collaboration w/ Victoria Nguyen (Atara Ara)"
+	},
+	{
+		slug: "loss",
+		hidden: true,
+		title: "loss",
+		cover: "loss.jpg",
+		released: null,
+		links: [],
+		about: [
+			"This one started as a partial demo I wrote during the COVID lockdown, back when I was in a phase of writing heavier songs. The original was more straightforward, so I completely reworked it and expanded it into a full song.",
+			"I wanted to experiment more with rhythm here, playing around with odd meters and meter changes.",
+			"Lyrically it keeps up with the darker themes I've been exploring, this time about going through some form of an abusive relationship and the cynicism that grows out of it: the contradiction of wanting love but learning to fear it."
+		],
+		credits: [
+			{
+				group: "Writing",
+				items: [
+					{ role: "Writer", names: ["Chandler Chilvers"] },
+					{ role: "Co-writer (Vocals)", names: ["Takazo Hall"] }
+				]
+			},
+			{
+				group: "Production",
+				items: [
+					{ role: "Producer", names: ["Chandler Chilvers"] },
+					{ role: "Mix & Master", names: ["Chandler Chilvers"] }
+				]
+			},
+			{
+				group: "Vocals",
+				items: [
+					{ role: "Lead", names: ["TBA"] },
+					{ role: "Scream", names: ["Takazo Hall"] }
+				]
+			},
+			{
+				group: "Instruments",
+				items: [
+					{ role: "Drums", names: ["Nathan Acupan"] },
+					{ role: "Bass", names: ["Tyler Fraser"] },
+					{ role: "Guitar (Solo)", names: ["Kyle Richardson", "Ty Merritt", "Dylan Warner"] },
+					{ role: "Violin", names: ["David Anderson"] }
+				]
+			}
+		]
+	},
+	{
+		slug: "control",
+		hidden: true,
+		title: "control",
+		cover: "control.jpg",
+		released: null,
+		links: [],
+		about: [
+			"People tend to glorify psychosis, often just to seem edgy. I wanted to write about what it's actually like to suffer from it.",
+			"The song is written from the perspective of an episode starting to emerge during the prodrome while insight is still intact. Knowing the voices and sounds aren't real doesn't make them less frightening. There's the fear of recognizing what's happening as it happens. Being constantly on edge. Watching for any signs a break is beginning.",
+			"It's also about the stigma around psychosis compared to any other illness that's out of one's control."
+		],
+		credits: [
+			{
+				group: "Writing",
+				items: [
+					{ role: "Writer", names: ["Chandler Chilvers"] },
+					{ role: "Lyrics", names: ["Chandler Chilvers"] }
+				]
+			},
+			{
+				group: "Production",
+				items: [
+					{ role: "Producer", names: ["Chandler Chilvers"] }
+				]
+			}
+		]
 	},
 	{
 		slug: "worth",
@@ -117,7 +167,7 @@ export default [
 				items: [
 					{ role: "Drums", names: ["Nathan Acupan"] },
 					{ role: "Guitar (Solo)", names: ["Ty Merritt"] },
-					{ role: "Bass", names: ["Tyler Fraiser"] },
+					{ role: "Bass", names: ["Tyler Fraser"] },
 					{ role: "Piano", names: ["Kaizo Hall"] },
 					{ role: "Violin", names: ["David Anderson"] }
 				]
@@ -228,8 +278,7 @@ export default [
 				group: "Production",
 				items: [
 					{ role: "Producer", names: ["Chandler Chilvers"] },
-					{ role: "Mixing Engineer", names: ["Chandler Chilvers"] },
-					{ role: "Mastering Engineer", names: ["Michael White"] },
+					{ role: "Mix & Master", names: ["Chandler Chilvers"] },
 					{ role: "Recording Engineer (Drums)", names: ["Nick Richmond"] }
 				]
 			},

@@ -97,10 +97,11 @@
 	<link rel="stylesheet" href="styles/components/accordion.css">
 	<link rel="stylesheet" href="styles/pages/welcome.css">
 	<link rel="stylesheet" href="styles/pages/home.css">
-	<link rel="stylesheet" href="styles/pages/music.css">
+	<link rel="stylesheet" href="styles/pages/releases.css">
 	<link rel="stylesheet" href="styles/pages/song.css">
 	<link rel="stylesheet" href="styles/pages/song-info.css">
 	<link rel="stylesheet" href="styles/pages/lyrics.css">
+	<link rel="stylesheet" href="styles/pages/collabs.css">
 	<link rel="stylesheet" href="styles/pages/misc.css">
 	<link rel="stylesheet" href="styles/pages/email.css">
 
@@ -141,12 +142,14 @@
 
 {% include "views/home.njk" %}
 
-{% include "views/music.njk" %}
+{% include "views/releases.njk" %}
+
+{% include "views/collabs.njk" %}
 
 {% include "views/misc.njk" %}
 
 {% include "views/email.njk" %}
-{%- for song in songs %}
+{%- for song in songs | rejectattr("hidden") %}
 
 {% include "views/song.njk" %}
 
