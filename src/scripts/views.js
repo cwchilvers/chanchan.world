@@ -15,7 +15,7 @@ var VIEWS = Object.assign({
     releases:     { title: "Releases", parent: "home" },
     collabs:      { title: "Collabs",  parent: "home" },
     misc:         { title: "misc",     parent: "home" },
-    shop:         { title: "shop",     parent: "home" },
+    shop:         { title: "shop",     parent: "home", scroll: true },
     email:        { title: "e-mail", parent: "home" },
     "email-sent": { title: "e-mail", parent: "home" }
 }, window.SONG_VIEWS);
