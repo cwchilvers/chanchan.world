@@ -44,6 +44,8 @@ function show(view) {
     backBtn.disabled = (view === "welcome");
     homeBtn.disabled = (view === "welcome" || view === "home");
     current = view;
+    // Lets other scripts react to page changes (works-player.js)
+    document.dispatchEvent(new CustomEvent("viewchange", { detail: view }));
 }
 
 async function switchTo(view) {

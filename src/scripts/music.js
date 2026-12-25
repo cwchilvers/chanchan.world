@@ -4,6 +4,7 @@
 var TRACK = "audio/music/good-morning-8bit.mp3";
 var VOLUME = 1;
 var ctx, gain, fallbackAudio, musicStarted = false;
+var musicSilenced = false; // true while a Traditional Works piece plays
 
 // Remember mute choice between visits
 var muted = false;
@@ -42,10 +43,12 @@ var soundIcon = soundBtn.querySelector("img");
 
 function applyMute() {
     // background music (Web Audio)
-    if (gain) gain.gain.setTargetAtTime(muted ? 0 : VOLUME, ctx.currentTime, 0.05);
-    // every <audio>/<video> on the page, including the fallback player
-    document.querySelectorAll("audio, video").forEach(function (m) { m.muted = muted; });
-    if (fallbackAudio) fallbackAudio.muted = muted;
+    var silent = muted || musicSilenced;
+    if (gain) gain.gain.setTargetAtTime(silent ? 0 : VOLUME, ctx.currentTime, 0.05);
+    // every <audio>/<video> on the page, except players with their own
+    // controls (data-own-volume), like the Traditional Works player
+    document.querySelectorAll("audio:not([data-own-volume]), video").forEach(function (m) { m.muted = muted; });
+    if (fallbackAudio) fallbackAudio.muted = silent;
 
     // Icon shows "on" only if music is actually playing and not muted
     var on = musicStarted && !muted;
@@ -54,8 +57,16 @@ function applyMute() {
     soundBtn.setAttribute("aria-label", on ? "Mute sound" : "Turn sound on");
 }
 
+// Silence/restore the background music without touching the mute setting
+function silenceMusic(on) {
+    musicSilenced = on;
+    applyMute();
+}
+
 function setMuted(value) {
     muted = value;
+    // Muting also stops a Traditional Works piece that's playing
+    if (muted && typeof workAudio !== "undefined" && !workAudio.paused) workAudio.pause();
     try { localStorage.setItem("muted", muted ? "1" : "0"); } catch (e) {}
     applyMute();
 }
@@ -72,7 +83,9 @@ function toggleMute() {
 }
 
 // Any media that starts playing later also obeys the mute
-document.addEventListener("play", function (e) { e.target.muted = muted; }, true);
+document.addEventListener("play", function (e) {
+    if (!e.target.hasAttribute("data-own-volume")) e.target.muted = muted;
+}, true);
 
 soundBtn.addEventListener("click", toggleMute);
 applyMute();

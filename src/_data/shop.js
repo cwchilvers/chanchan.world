@@ -30,8 +30,10 @@ export default async function () {
         let page = 0;
         let more = true;
         while (more && page < 10) {
-            const url = `${API}?storefront_token=${encodeURIComponent(token)}&currency=USD&size=50&page=${page}`;
-            const res = await fetch(url);
+            // The timestamp makes every build ask for a new URL, so Fourthwall
+            // can't answer with an old cached product list
+            const url = `${API}?storefront_token=${encodeURIComponent(token)}&currency=USD&size=50&page=${page}&_=${Date.now()}`;
+            const res = await fetch(url, { cache: "no-store", headers: { "Cache-Control": "no-cache" } });
             if (!res.ok) throw new Error("HTTP " + res.status);
             const data = await res.json();
 
@@ -43,6 +45,7 @@ export default async function () {
                 const varies = prices.some((pr) => pr.value !== lowest?.value);
                 const image = (p.images || [])[0];
 
+                console.log(`[shop]   ${p.name} (${p.state && p.state.type})`);
                 shop.products.push({
                     name: p.name,
                     url: `${SHOP_URL}/products/${p.slug}`,

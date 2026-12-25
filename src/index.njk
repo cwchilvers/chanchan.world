@@ -118,6 +118,7 @@
 	<script src="scripts/sfx.js" defer></script>
 	<script src="scripts/controls.js" defer></script>
 	<script src="scripts/email.js" defer></script>
+	<script src="scripts/works-player.js" defer></script>
 	<script src="scripts/main.js" defer></script>
 </head>
 
@@ -162,6 +163,16 @@
 {% include "views/lyrics.njk" %}
 {%- endif %}
 {%- endfor %}
+		</div>
+	</div>
+
+	<!-- Second window under the main one, only on the misc page (scripts/works-player.js) -->
+	<div class="window player-window" hidden>
+		<div class="window-title-bar">
+			<span class="window-title">player</span>
+		</div>
+		<div class="content">
+{% include "views/player.njk" %}
 		</div>
 	</div>
 

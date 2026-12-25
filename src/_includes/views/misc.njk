@@ -1,6 +1,21 @@
 			<!-- misc -->
 			<div id="misc" hidden>
 				<div class="misc-section">
+					<h2 class="section-title">Traditional Works</h2>
+					<ul class="works-list">
+						{%- for work in works %}
+						<li class="work" data-src="{{ work.audio }}" data-title="{{ work.title }}">
+							<button class="work-toggle" type="button" aria-label="Play {{ work.title }}"></button>
+							<div class="work-text">
+								<span class="work-title">{{ work.title }}</span>
+								<span class="work-year">{{ work.year }}</span>
+							</div>
+						</li>
+						{%- endfor %}
+					</ul>
+				</div>
+
+				<div class="misc-section">
 					<h2 class="section-title">Sheet Music</h2>
 					<ul class="misc-list">
 						<li><a href="https://musescore.com/user/7720716/scores/5403006">Battle Against a Weird Opponent</a></li>
