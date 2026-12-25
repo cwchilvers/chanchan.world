@@ -8,7 +8,9 @@
 							<button class="work-toggle" type="button" aria-label="Play {{ work.title }}"></button>
 							<div class="work-text">
 								<span class="work-title">{{ work.title }}</span>
+								{%- if work.year %}
 								<span class="work-year">{{ work.year }}</span>
+								{%- endif %}
 							</div>
 						</li>
 						{%- endfor %}
@@ -16,10 +18,20 @@
 				</div>
 
 				<div class="misc-section">
-					<h2 class="section-title">Sheet Music</h2>
+					<h2 class="section-title">Arrangements/Transcriptions</h2>
 					<ul class="misc-list">
-						<li><a href="https://musescore.com/user/7720716/scores/5403006">Battle Against a Weird Opponent</a></li>
-						<li><a href="https://musescore.com/meesteryumyum/scores/5381968">Pollyanna</a></li>
+						<li>
+							<div class="misc-item">
+								<a href="https://musescore.com/user/7720716/scores/5403006">Battle Against a Weird Opponent</a>
+								<span class="misc-note">From Mother 2/EarthBound</span>
+							</div>
+						</li>
+						<li>
+							<div class="misc-item">
+								<a href="https://musescore.com/meesteryumyum/scores/5381968">Pollyanna</a>
+								<span class="misc-note">From Mother/EarthBound Beginnings</span>
+							</div>
+						</li>
 					</ul>
 				</div>
 			</div>

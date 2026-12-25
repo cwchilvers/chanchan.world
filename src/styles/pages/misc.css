@@ -28,6 +28,18 @@
   flex-shrink: 0;
 }
 
+/* Title with a small grey note under it (same look as the work years) */
+.misc-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.misc-note {
+  font-size: 0.75em;
+  color: #6b6b6b;
+  margin-top: 3px;
+}
+
 @media (max-width: 520px) {
   #misc { width: calc(100vw - 48px); }
 }
