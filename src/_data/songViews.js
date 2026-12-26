@@ -8,7 +8,7 @@ export default function () {
     const views = {};
     for (const s of songs.filter((s) => !s.hidden)) {
         views[s.slug] = { title: s.title, parent: "releases" };
-        views[s.slug + "-info"] = { title: "song info", parent: s.slug };
+        views[s.slug + "-info"] = { title: "song info", parent: s.slug, scroll: true };
         if (lyrics[s.slug]) {
             views[s.slug + "-lyrics"] = { title: "lyrics", parent: s.slug, scroll: true };
         }
