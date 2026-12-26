@@ -96,7 +96,7 @@ export default [
 		released: null,
 		links: [],
 		about: [
-			"People tend to glorify psychosis and psychotic symptoms, often just to seem edgy. I wanted to write about what it's actually like to experience it.",
+			"Some people tend to glorify psychosis and romanticize it, often just to seem edgy. I wanted to write about what it's actually like to experience it.",
 
 			"The song is written from inside the prodrome, as another episode starts to emerge while insight is still intact. Knowing the voices, sounds, and dark figures aren't real doesn't make them less frightening. There's the fear of recognizing what's happening as it happens. Being constantly on edge. Watching for any sign a break is beginning.",
 
