@@ -47,14 +47,13 @@ export default [
 	},
 	{
 		slug: "loss",
-		hidden: true,
 		title: "loss",
 		cover: "loss.jpg",
 		released: null,
 		links: [],
 		about: [
 			"This one started as a partial demo I wrote during the COVID lockdown, back when I was in a phase of writing heavier songs. The original was more straightforward, so I completely reworked it and expanded it into a full song.",
-			"I wanted to experiment more with rhythm here, playing around with odd meters and meter changes.",
+			"I wanted to experiment more with rhythm here, playing around with odd meters and meter changes. I also leaned much harder into metaphorical imagery, since I felt my earlier songs lacked it.",
 			"Lyrically it keeps up with the darker themes I've been exploring, this time about going through some form of an abusive relationship and the cynicism that grows out of it: the contradiction of wanting love but learning to fear it."
 		],
 		credits: [
