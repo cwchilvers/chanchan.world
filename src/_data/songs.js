@@ -91,15 +91,15 @@ export default [
 	},
 	{
 		slug: "control",
-		hidden: true,
 		title: "control",
 		cover: "control.jpg",
 		released: null,
 		links: [],
 		about: [
-			"People tend to glorify psychosis, often just to seem edgy. I wanted to write about what it's actually like to suffer from it.",
-			"The song is written from the perspective of an episode starting to emerge during the prodrome while insight is still intact. Knowing the voices and sounds aren't real doesn't make them less frightening. There's the fear of recognizing what's happening as it happens. Being constantly on edge. Watching for any signs a break is beginning.",
-			"It's also about the stigma around psychosis compared to any other illness that's out of one's control."
+			"People tend to glorify psychosis or psychotic symptoms, often just to seem edgy. I wanted to write about what it's actually like to experience it.",
+			"The song is written from the perspective of another episode starting to emerge during the prodrome while insight is still intact. Knowing the voices, sounds, and dark figures aren't real doesn't make them less frightening. There's the fear of recognizing what's happening as it happens. Being constantly on edge. Watching for any signs a break is beginning.",
+			"It's also about the stigma around psychosis and how perception compares to any other illness that's out of one's control.",
+			"Musically I was trying to figure out how to write something that unsettling. Of all scales and modes out there, I felt locrian sounded unsettling yet still musical. It was fun throwing down riffs in locrian and was surprisingly not difficult at all."
 		],
 		credits: [
 			{
